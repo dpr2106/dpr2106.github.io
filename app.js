@@ -1629,7 +1629,7 @@ function applyTheme(idx, burst = true) {
 
   renderProject(activeProjectKey);
   drawArena();
-  try { localStorage.setItem('dpr_theme_id', t.id); } catch (_) {}
+  try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
   if (burst) triggerBurst(24);
 }
 
@@ -1687,7 +1687,7 @@ shuffleBtn?.addEventListener('click', (e) => {
 let initialThemeIdx = 0;
 try {
   const urlTheme = new URLSearchParams(window.location.search).get('theme');
-  const savedTheme = localStorage.getItem('dpr_theme_id');
+  const savedTheme = localStorage.getItem('dpr_theme_v2');
   const lookup = urlTheme || savedTheme;
   const found = THEMES.findIndex((t) => t.id === lookup);
   if (found >= 0) initialThemeIdx = found;
@@ -1792,7 +1792,7 @@ function applyTheme(idx, burst = true) {
 
   renderProject(activeProjectKey);
   drawArena();
-  try { localStorage.setItem('dpr_theme_id', t.id); } catch (_) {}
+  try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
   if (burst) triggerBurst(24);
 }
 
@@ -1850,7 +1850,7 @@ shuffleBtn?.addEventListener('click', (e) => {
 let initialThemeIdx = 0;
 try {
   const urlTheme = new URLSearchParams(window.location.search).get('theme');
-  const savedTheme = localStorage.getItem('dpr_theme_id');
+  const savedTheme = localStorage.getItem('dpr_theme_v2');
   const lookup = urlTheme || savedTheme;
   const found = THEMES.findIndex((t) => t.id === lookup);
   if (found >= 0) initialThemeIdx = found;
@@ -1928,7 +1928,7 @@ function applyTheme(idx, burst = true) {
 
   renderProject(activeProjectKey);
   drawArena();
-  try { localStorage.setItem('dpr_theme_id', t.id); } catch (_) {}
+  try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
   if (burst) triggerBurst(24);
 }
 
@@ -1986,7 +1986,7 @@ shuffleBtn?.addEventListener('click', (e) => {
 let initialThemeIdx = 0;
 try {
   const urlTheme = new URLSearchParams(window.location.search).get('theme');
-  const savedTheme = localStorage.getItem('dpr_theme_id');
+  const savedTheme = localStorage.getItem('dpr_theme_v2');
   const lookup = urlTheme || savedTheme;
   const found = THEMES.findIndex((t) => t.id === lookup);
   if (found >= 0) initialThemeIdx = found;
