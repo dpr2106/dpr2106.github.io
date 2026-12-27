@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashanth Rao Dugyala — Systems, Backend, AI/ML &amp; Android</title>
+  <meta name="description" content="Prashanth Rao Dugyala (@dpr2106) — CodeChef 5★ (Global #460). Java 25 / Spring Boot control planes, offline ML systems, C++20, and native Android (Kotlin)." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Interactive Red/Yellow/Green Particle Burst Canvas + Drifting Blobs -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="blob blob-red"></div>
+    <div class="blob blob-yellow"></div>
+    <div class="blob blob-green"></div>
+    <canvas id="fx-canvas"></canvas>
+  </div>
+
+  <!-- Top Progress Ribbon -->
+  <div class="scroll-line" id="scroll-line" aria-hidden="true"></div>
+
+  <!-- Floating Glass Nav -->
+  <header class="nav-shell">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand ripple-host">
+        <span class="traffic-dots" aria-hidden="true">
+          <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+        </span>
+        <span>Prashanth</span>
+      </a>
+      <div class="nav-links">
+        <a href="#workbench" class="nav-item ripple-host">Projects</a>
+        <a href="#arena" class="nav-item ripple-host">Arena</a>
+        <a href="#lab" class="nav-item ripple-host">Mini-Lab</a>
+        <a href="#contact" class="nav-item ripple-host">Contact</a>
+      </div>
+      <div class="nav-right-group">
+        <button type="button" id="fx-burst-btn" class="nav-fx-btn ripple-host" title="Trigger color burst">Pop FX</button>
+        <a href="assets/Prashanth_Rao_Dugyala_Resume.pdf" target="_blank" rel="noopener" class="nav-resume ripple-host">
+          Résumé PDF ↗
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="page-wrap">
+    <!-- HERO BENTO -->
+    <section id="top" class="hero-section container">
+      <div class="hero-bento">
+        <!-- Main Hero Intro Card -->
+        <div class="bento-card hero-intro tilt-card reveal" style="--delay: 0.04s">
+          <div class="intro-top">
+            <span class="status-chip"><span class="pulse-green"></span> SRMIST ’29 · B.Tech CSE (AI &amp; ML)</span>
+            <span class="handle-chip">@dpr2106</span>
+          </div>
+
+          <h1 class="hero-h1">
+            Systems, Backend &amp; ML built for <span class="ryg-text">real workloads.</span>
+          </h1>
+
+          <p class="hero-sub">
+            I’m <strong>Prashanth Rao Dugyala</strong> — a CodeChef 5★ competitive programmer building local-first developer infrastructure in Java 25, offline ML engines in Python, C++20 heuristics, and native Kotlin Android apps.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#workbench" class="btn-vivid ripple-host">Explore Projects ↓</a>
+            <button type="button" id="hero-copy-email" class="btn-ink ripple-host">Copy Email</button>
+            <a href="https://github.com/dpr2106" target="_blank" rel="noopener" class="btn-pill-link ripple-host">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/prashanthraodugyala/" target="_blank" rel="noopener" class="btn-pill-link ripple-host">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Right Stack: Bold Sunny Yellow Card + Vibrant Green Metrics Card -->
+        <div class="hero-side">
+          <div class="bento-card card-yellow tilt-card reveal" style="--delay: 0.12s">
+            <div class="card-head-flex">
+              <span class="badge-dark">CURRENT TRACK</span>
+              <span class="spin-star" aria-hidden="true">✦</span>
+            </div>
+            <h2 class="side-title">Java 25 Control Planes + Offline ML + Native Android</h2>
+            <p class="side-copy-dark">
+              Git worktree isolation &amp; semantic conflict engines, CPU-first tabular ML tooling, C++20 optimization, and Kotlin/CameraX apps.
+            </p>
+            <div class="pill-strip-bold">
+              <span>Java 25</span>
+              <span>Python</span>
+              <span>C++20</span>
+              <span>Kotlin</span>
+            </div>
+          </div>
+
+          <div class="bento-card card-green metrics-mini tilt-card reveal" style="--delay: 0.2s">
+            <div class="metric-cell">
+              <span class="metric-val" data-count="2126">0</span>
+              <span class="metric-lbl">CodeChef 5★ (Peak 2130)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val" data-count="460" data-prefix="#">0</span>
+              <span class="metric-lbl">Global Rank · Div 1</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val" data-count="1" data-suffix="st">0</span>
+              <span class="metric-lbl">SRM Hackathon (₹10k)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROJECT WORKBENCH -->
+    <section id="workbench" class="container section-block">
+      <div class="section-header reveal-scroll">
+        <div>
+          <span class="section-eyebrow">ENGINEERING WORK</span>
+          <h2 class="section-h2">Interactive Project Workbench</h2>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter projects by domain">
+          <button type="button" class="filter-tab active ripple-host" data-cat="all">All</button>
+          <button type="button" class="filter-tab ripple-host" data-cat="systems">Systems / Java</button>
+          <button type="button" class="filter-tab ripple-host" data-cat="ml">ML Systems</button>
+          <button type="button" class="filter-tab ripple-host" data-cat="android">Android</button>
+          <button type="button" class="filter-tab ripple-host" data-cat="cpp">C++</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid reveal-scroll">
+        <div class="project-list" id="project-list" role="tablist" aria-label="Select a project to inspect">
+          <button type="button" role="tab" aria-selected="true" class="proj-selector active ripple-host" data-proj="arbiter" data-cat="systems">
+            <div class="proj-row-top">
+              <span class="proj-name">Arbiter Control Plane</span>
+              <span class="proj-tag tag-red">Java 25 · Spring Boot 4</span>
+            </div>
+            <p class="proj-snippet">Git worktree isolation, 3-tier semantic conflict engine &amp; O(log N) merge bisection.</p>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" class="proj-selector ripple-host" data-proj="tinytrain" data-cat="ml">
+            <div class="proj-row-top">
+              <span class="proj-name">LeanML (TinyTrain)</span>
+              <span class="proj-tag tag-yellow">Python · Parquet · Electron</span>
+            </div>
+            <p class="proj-snippet">CPU-first tabular ML workbench with subprocess workers, NumPy GBM &amp; SHA-256 bundles.</p>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" class="proj-selector ripple-host" data-proj="labelproof" data-cat="android">
+            <div class="proj-row-top">
+              <span class="proj-name">LabelProof Mobile</span>
+              <span class="proj-tag tag-green">Kotlin · Compose</span>
+            </div>
+            <p class="proj-snippet">Offline-first CameraX capture &amp; Room/WorkManager upload client.</p>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" class="proj-selector ripple-host" data-proj="reliability" data-cat="ml">
+            <div class="proj-row-top">
+              <span class="proj-name">AI Reliability Lab (STING)</span>
+              <span class="proj-tag tag-red">FAISS · BM25 · NLI</span>
+            </div>
+            <p class="proj-snippet">Cranfield IR retrieval benchmarking, citation trace &amp; regression gating.</p>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" class="proj-selector ripple-host" data-proj="cf2291" data-cat="cpp">
+            <div class="proj-row-top">
+              <span class="proj-name">ICPC Heuristic Solver (#2291)</span>
+              <span class="proj-tag tag-green">C++20 · Optimization</span>
+            </div>
+            <p class="proj-snippet">Time-budgeted simulated annealing &amp; incremental state transitions in C++.</p>
+          </button>
+        </div>
+
+        <div class="bento-card inspector-stage" id="inspector-stage" aria-live="polite">
+          <div class="inspector-top">
+            <div>
+              <span class="stage-kicker" id="ins-kicker">ANDROID CLIENT ARCHITECTURE</span>
+              <h3 class="inspector-title" id="ins-title">LabelProof Mobile</h3>
+            </div>
+            <div id="ins-link-wrap"></div>
+          </div>
+
+          <p class="inspector-summary" id="ins-summary"></p>
+
+          <div class="inspector-interactive" id="ins-widget"></div>
+
+          <div class="inspector-stats" id="ins-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARENA & HACKATHONS: BOLD RED / YELLOW / GREEN COLOR BLOCKS -->
+    <section id="arena" class="container section-block">
+      <div class="section-header reveal-scroll">
+        <div>
+          <span class="section-eyebrow">ALGORITHMS &amp; COMPETITIONS</span>
+          <h2 class="section-h2">Competitive Record</h2>
+        </div>
+        <div class="arena-links">
+          <a href="https://www.codechef.com/users/dpr2106" target="_blank" rel="noopener" class="btn-pill-link ripple-host">CodeChef Profile ↗</a>
+          <a href="https://leetcode.com/u/dpr2106/" target="_blank" rel="noopener" class="btn-pill-link ripple-host">LeetCode ↗</a>
+        </div>
+      </div>
+
+      <div class="arena-bento">
+        <article class="bento-card card-yellow tilt-card reveal-scroll">
+          <span class="badge-dark">CODECHEF · DIVISION 1</span>
+          <h3>5★ Rated (2126 · Peak 2130)</h3>
+          <p>Ranked <strong>#460 Globally</strong> and <strong>#322 in India</strong> with top weekly finishes including <strong>#1</strong>, <strong>#3</strong>, and <strong>#7</strong>.</p>
+          <div class="mini-bar-row-dark">
+            <div class="mini-bar-track-dark"><div class="mini-bar-fill-dark" style="width: 92%"></div></div>
+            <span>DIV 1</span>
+          </div>
+        </article>
+
+        <article class="bento-card card-red tilt-card reveal-scroll">
+          <span class="badge-white">HACKATHONS &amp; BUILDS</span>
+          <h3>1st Place — SRM Innovation Hackathon</h3>
+          <p>Won <strong>₹10,000</strong> (team of 3) co-building <em>HireSense</em> (live WebRTC proctoring + AI scoring). Smart India Hackathon contributor.</p>
+          <div class="pill-strip-white"><span>1st / ₹10,000</span><span>SIH Track</span></div>
+        </article>
+
+        <article class="bento-card card-green tilt-card reveal-scroll">
+          <span class="badge-dark">DSA PRACTICE</span>
+          <h3>100+ C / C++ Solutions</h3>
+          <p>Strong in graph search, dynamic programming, greedy heuristics, and memory-tight C++ implementations synced on GitHub.</p>
+          <div class="pill-strip-bold"><span>C++20</span><span>Graphs &amp; DP</span><span>Heuristics</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MINI-LAB: PLAYABLE RED/YELLOW/GREEN GAME SANDBOX + STACK -->
+    <section id="lab" class="container section-block">
+      <div class="lab-grid reveal-scroll">
+        <div class="bento-card lab-game-card" id="lab-game-card">
+          <div class="lab-top">
+            <div>
+              <span class="badge-dark">WEEKEND LAB · INTERACTIVE</span>
+              <h3>Micro-Arena Arcade</h3>
+            </div>
+            <div class="score-readout">
+              <span>Score <strong id="game-score">0</strong></span>
+              <span>Best <strong id="game-best">0</strong></span>
+            </div>
+          </div>
+          <p class="lab-sub">A bouncy 60fps Red/Yellow/Green dodge canvas — previewing the deterministic C++20 NDK + RL mini-game I’m building on the side.</p>
+          <canvas id="arena-canvas" width="520" height="210" aria-label="Playable mini-arena canvas game"></canvas>
+          <div class="lab-controls">
+            <button type="button" id="game-btn" class="btn-vivid ripple-host">Start Game</button>
+            <span class="hint-text">Move mouse / touch inside canvas or use ← → keys</span>
+          </div>
+        </div>
+
+        <div class="bento-card lab-stack-card tilt-card">
+          <span class="badge-dark">CORE STACK &amp; TOOLING</span>
+          <h3>Focused, No-Fluff Stack</h3>
+          <div class="stack-rows">
+            <div class="stack-row stripe-r">
+              <span class="stack-k">Systems</span>
+              <span class="stack-v">Java 25, Spring Boot 4, SQLite (WAL), Git Internals, MCP (JSON-RPC 2.0), C++20</span>
+            </div>
+            <div class="stack-row stripe-y">
+              <span class="stack-k">AI &amp; ML</span>
+              <span class="stack-v">Python, scikit-learn, PyArrow/Parquet, FAISS, BM25/RRF, NLI Groundedness</span>
+            </div>
+            <div class="stack-row stripe-g">
+              <span class="stack-k">Mobile</span>
+              <span class="stack-v">Kotlin, Jetpack Compose, CameraX, Room, WorkManager, Electron, TypeScript</span>
+            </div>
+            <div class="stack-row stripe-k">
+              <span class="stack-k">Quality</span>
+              <span class="stack-v">JUnit 5, pytest, strict mypy, Ruff, Vitest, JSON Schema contracts, CI Workflows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BRIGHT COLORFUL FOOTER -->
+  <footer id="contact" class="container footer-shell">
+    <div class="bento-card footer-card tilt-card reveal-scroll">
+      <div class="footer-left">
+        <span class="badge-dark">CONTACT</span>
+        <h2>Open to Software, Systems &amp; ML Internships</h2>
+        <p>Warangal / Chennai · <span id="email-text">prashanthraodugyala34@gmail.com</span></p>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:prashanthraodugyala34@gmail.com" class="btn-ink ripple-host">Email Me ↗</a>
+        <button type="button" id="footer-copy-email" class="btn-paper ripple-host">Copy Email</button>
+        <a href="assets/Prashanth_Rao_Dugyala_Resume.pdf" target="_blank" rel="noopener" class="btn-paper ripple-host">Résumé PDF</a>
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <span>Prashanth Rao Dugyala</span>
+      <div class="footer-socials">
+        <a href="https://github.com/dpr2106" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/prashanthraodugyala/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.codechef.com/users/dpr2106" target="_blank" rel="noopener">CodeChef</a>
+        <a href="https://leetcode.com/u/dpr2106/" target="_blank" rel="noopener">LeetCode</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
