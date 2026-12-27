@@ -1113,10 +1113,26 @@ const floaters = Array.from({ length: 28 }, (_, i) => ({
   vx: (Math.random() - 0.5) * 1.1,
   vy: (Math.random() - 0.5) * 1.1,
   r: 4 + (i % 5) * 2.2,
+  rot: Math.random() * Math.PI * 2,
+  vrot: (Math.random() - 0.5) * 0.03,
+  kind: i % 3,
   color: fxColors[i % fxColors.length],
 }));
 const bursts = [];
+const shockwaves = [];
 let mouseX = -999, mouseY = -999;
+
+function triggerShockwave(x = fxW * 0.5, y = 44, maxR = 280) {
+  if (reduceMotion) return;
+  shockwaves.push({
+    x,
+    y,
+    r: 12,
+    maxR,
+    life: 1,
+    color: fxColors[0] || '#b8ff00',
+  });
+}
 
 window.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
@@ -1136,6 +1152,7 @@ window.addEventListener('mousemove', (e) => {
 
 window.addEventListener('click', (e) => {
   if (reduceMotion) return;
+  triggerShockwave(e.clientX, e.clientY, 140);
   for (let i = 0; i < 16; i++) {
     const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
     const spd = 2.5 + Math.random() * 4;
@@ -1179,6 +1196,40 @@ if (popBtn) {
 
 function tickFx() {
   fxCtx.clearRect(0, 0, fxW, fxH);
+  const styleMode = document.documentElement.dataset.style || 'neo';
+  const techShapes = styleMode === 'hud' || styleMode === 'blueprint' || styleMode === 'swiss';
+  const squareShapes = styleMode === 'crt' || styleMode === 'duotone';
+
+  // Constellation tether lines for nearby particles and pointer
+  for (let i = 0; i < floaters.length; i++) {
+    const a = floaters[i];
+    for (let j = i + 1; j < floaters.length; j++) {
+      const b = floaters[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 145) {
+        fxCtx.globalAlpha = (1 - d / 145) * (techShapes ? 0.16 : 0.085);
+        fxCtx.strokeStyle = a.color;
+        fxCtx.lineWidth = 1;
+        fxCtx.beginPath();
+        fxCtx.moveTo(a.x, a.y);
+        fxCtx.lineTo(b.x, b.y);
+        fxCtx.stroke();
+      }
+    }
+    if (mouseX > 0 && mouseY > 0) {
+      const dm = Math.hypot(a.x - mouseX, a.y - mouseY);
+      if (dm < 175) {
+        fxCtx.globalAlpha = (1 - dm / 175) * 0.24;
+        fxCtx.strokeStyle = fxColors[1] || a.color;
+        fxCtx.lineWidth = 1.2;
+        fxCtx.beginPath();
+        fxCtx.moveTo(a.x, a.y);
+        fxCtx.lineTo(mouseX, mouseY);
+        fxCtx.stroke();
+      }
+    }
+  }
+
   for (const f of floaters) {
     const dx = f.x - mouseX;
     const dy = f.y - mouseY;
@@ -1195,16 +1246,55 @@ function tickFx() {
     }
     f.x += f.vx;
     f.y += f.vy;
+    f.rot += f.vrot;
     if (f.x < -20) f.x = fxW + 20;
     if (f.x > fxW + 20) f.x = -20;
     if (f.y < -20) f.y = fxH + 20;
     if (f.y > fxH + 20) f.y = -20;
 
-    fxCtx.globalAlpha = 0.28;
+    fxCtx.save();
+    fxCtx.translate(f.x, f.y);
+    fxCtx.rotate(f.rot);
     fxCtx.fillStyle = f.color;
+    fxCtx.strokeStyle = f.color;
+    if (techShapes) {
+      fxCtx.globalAlpha = 0.36;
+      fxCtx.lineWidth = 1.4;
+      if (f.kind === 0) {
+        fxCtx.strokeRect(-f.r * 0.7, -f.r * 0.7, f.r * 1.4, f.r * 1.4);
+      } else if (f.kind === 1) {
+        fxCtx.beginPath();
+        fxCtx.moveTo(-f.r, 0); fxCtx.lineTo(f.r, 0);
+        fxCtx.moveTo(0, -f.r); fxCtx.lineTo(0, f.r);
+        fxCtx.stroke();
+      } else {
+        fxCtx.beginPath();
+        fxCtx.arc(0, 0, f.r * 0.8, 0, Math.PI * 2);
+        fxCtx.stroke();
+      }
+    } else if (squareShapes) {
+      fxCtx.globalAlpha = 0.32;
+      fxCtx.fillRect(-f.r * 0.65, -f.r * 0.65, f.r * 1.3, f.r * 1.3);
+    } else {
+      fxCtx.globalAlpha = 0.28;
+      fxCtx.beginPath();
+      fxCtx.arc(0, 0, f.r, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+    fxCtx.restore();
+  }
+
+  for (let i = shockwaves.length - 1; i >= 0; i--) {
+    const s = shockwaves[i];
+    s.r += (s.maxR - s.r) * 0.14 + 2.5;
+    s.life -= 0.045;
+    if (s.life <= 0) { shockwaves.splice(i, 1); continue; }
+    fxCtx.globalAlpha = s.life * 0.55;
+    fxCtx.strokeStyle = s.color;
+    fxCtx.lineWidth = 2.2 * s.life;
     fxCtx.beginPath();
-    fxCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    fxCtx.fill();
+    fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    fxCtx.stroke();
   }
 
   for (let i = bursts.length - 1; i >= 0; i--) {
@@ -1572,127 +1662,7 @@ function drawArena() {
 }
 
 function stepArena() {
-  if (!running) { drawArena();
-
-// 9. Theme Studio Switcher Wiring
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const themeDock = document.getElementById('theme-dock');
-const themeGridAcid = document.getElementById('theme-grid-acid');
-const themeGridNeo = document.getElementById('theme-grid-neo');
-const navThemeName = document.getElementById('nav-theme-name');
-const navNextBtn = document.getElementById('nav-next-btn');
-const dockStyleTag = document.getElementById('dock-style-tag');
-const dockActiveLabel = document.getElementById('dock-active-label');
-const prevBtn = document.getElementById('theme-prev-btn');
-const nextBtn = document.getElementById('theme-next-btn');
-const shuffleBtn = document.getElementById('theme-shuffle-btn');
-
-const OPTIONAL_THEME_VARS = [
-  '--terminal-bg',
-  '--terminal-border',
-  '--terminal-fg',
-  '--terminal-muted',
-  '--alt-card-1',
-  '--alt-card-2',
-  '--alt-card-3',
-  '--alt-shadow',
-  '--alt-shadow-hover',
-  '--alt-nav-shadow',
-  '--alt-glow',
-];
-
-function applyTheme(idx, burst = true) {
-  activeThemeIndex = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
-  const t = THEMES[activeThemeIndex];
-  const root = document.documentElement;
-  root.dataset.theme = t.id;
-  root.dataset.style = t.style || 'neo';
-  OPTIONAL_THEME_VARS.forEach((k) => root.style.removeProperty(k));
-  Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
-
-  fxColors = [...t.fx];
-  rygPalette = t.fx.slice(0, 3);
-  arenaBgColor = t.arenaBg;
-  floaters.forEach((f, i) => { f.color = fxColors[i % fxColors.length]; });
-
-  const num = String(activeThemeIndex + 1).padStart(2, '0');
-  const styleLabel = (t.style || 'neo').toUpperCase();
-  if (navThemeName) navThemeName.textContent = `${num} · ${t.name}`;
-  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / ${THEMES.length} · ${t.name}`;
-  if (dockStyleTag) dockStyleTag.textContent = `STYLE: ${styleLabel} · 10 ACID + 10 NEO`;
-
-  document.querySelectorAll('.theme-chip').forEach((chip) => {
-    const on = Number(chip.dataset.themeIdx) === activeThemeIndex;
-    chip.classList.toggle('active', on);
-    chip.setAttribute('aria-checked', String(on));
-  });
-
-  renderProject(activeProjectKey);
-  drawArena();
-  try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
-  if (burst) triggerBurst(24);
-}
-
-function renderThemeChips(container, groupName) {
-  if (!container) return;
-  const entries = THEMES.map((t, idx) => ({ t, idx })).filter(({ t }) => t.group === groupName);
-  container.innerHTML = entries
-    .map(
-      ({ t, idx }) => `
-        <button type="button" role="radio" aria-checked="${idx === 0}" class="theme-chip ripple-host" data-theme-idx="${idx}">
-          <span class="chip-dots">
-            <i style="background:${t.fx[0]}"></i>
-            <i style="background:${t.fx[1]}"></i>
-            <i style="background:${t.fx[2]}"></i>
-          </span>
-          <span class="chip-label">${String(idx + 1).padStart(2, '0')} · ${t.name}</span>
-        </button>`
-    )
-    .join('');
-
-  container.querySelectorAll('.theme-chip').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      applyTheme(Number(btn.dataset.themeIdx));
-    });
-  });
-}
-
-renderThemeChips(themeGridAcid, 'acid');
-renderThemeChips(themeGridNeo, 'neo');
-
-if (themeToggleBtn && themeDock) {
-  themeToggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = !themeDock.hasAttribute('hidden');
-    if (open) {
-      themeDock.setAttribute('hidden', '');
-      themeToggleBtn.setAttribute('aria-expanded', 'false');
-    } else {
-      themeDock.removeAttribute('hidden');
-      themeToggleBtn.setAttribute('aria-expanded', 'true');
-    }
-  });
-}
-navNextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
-prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex - 1); });
-nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
-shuffleBtn?.addEventListener('click', (e) => {
-  e.stopPropagation();
-  let next = Math.floor(Math.random() * THEMES.length);
-  if (next === activeThemeIndex) next = (activeThemeIndex + 1) % THEMES.length;
-  applyTheme(next);
-});
-
-let initialThemeIdx = 0;
-try {
-  const urlTheme = new URLSearchParams(window.location.search).get('theme');
-  const savedTheme = localStorage.getItem('dpr_theme_v2');
-  const lookup = urlTheme || savedTheme;
-  const found = THEMES.findIndex((t) => t.id === lookup);
-  if (found >= 0) initialThemeIdx = found;
-} catch (_) {}
-applyTheme(initialThemeIdx, false); return; }
+  if (!running) { drawArena(); return; }
   if (keys.l) px = Math.max(24, px - 6.5);
   if (keys.r) px = Math.min(canvas.width - 24, px + 6.5);
 
@@ -1736,126 +1706,6 @@ applyTheme(initialThemeIdx, false); return; }
     }
   }
   drawArena();
-
-// 9. Theme Studio Switcher Wiring
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const themeDock = document.getElementById('theme-dock');
-const themeGridAcid = document.getElementById('theme-grid-acid');
-const themeGridNeo = document.getElementById('theme-grid-neo');
-const navThemeName = document.getElementById('nav-theme-name');
-const navNextBtn = document.getElementById('nav-next-btn');
-const dockStyleTag = document.getElementById('dock-style-tag');
-const dockActiveLabel = document.getElementById('dock-active-label');
-const prevBtn = document.getElementById('theme-prev-btn');
-const nextBtn = document.getElementById('theme-next-btn');
-const shuffleBtn = document.getElementById('theme-shuffle-btn');
-
-const OPTIONAL_THEME_VARS = [
-  '--terminal-bg',
-  '--terminal-border',
-  '--terminal-fg',
-  '--terminal-muted',
-  '--alt-card-1',
-  '--alt-card-2',
-  '--alt-card-3',
-  '--alt-shadow',
-  '--alt-shadow-hover',
-  '--alt-nav-shadow',
-  '--alt-glow',
-];
-
-function applyTheme(idx, burst = true) {
-  activeThemeIndex = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
-  const t = THEMES[activeThemeIndex];
-  const root = document.documentElement;
-  root.dataset.theme = t.id;
-  root.dataset.style = t.style || 'neo';
-  OPTIONAL_THEME_VARS.forEach((k) => root.style.removeProperty(k));
-  Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
-
-  fxColors = [...t.fx];
-  rygPalette = t.fx.slice(0, 3);
-  arenaBgColor = t.arenaBg;
-  floaters.forEach((f, i) => { f.color = fxColors[i % fxColors.length]; });
-
-  const num = String(activeThemeIndex + 1).padStart(2, '0');
-  const styleLabel = (t.style || 'neo').toUpperCase();
-  if (navThemeName) navThemeName.textContent = `${num} · ${t.name}`;
-  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / ${THEMES.length} · ${t.name}`;
-  if (dockStyleTag) dockStyleTag.textContent = `STYLE: ${styleLabel} · 10 ACID + 10 NEO`;
-
-  document.querySelectorAll('.theme-chip').forEach((chip) => {
-    const on = Number(chip.dataset.themeIdx) === activeThemeIndex;
-    chip.classList.toggle('active', on);
-    chip.setAttribute('aria-checked', String(on));
-  });
-
-  renderProject(activeProjectKey);
-  drawArena();
-  try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
-  if (burst) triggerBurst(24);
-}
-
-function renderThemeChips(container, groupName) {
-  if (!container) return;
-  const entries = THEMES.map((t, idx) => ({ t, idx })).filter(({ t }) => t.group === groupName);
-  container.innerHTML = entries
-    .map(
-      ({ t, idx }) => `
-        <button type="button" role="radio" aria-checked="${idx === 0}" class="theme-chip ripple-host" data-theme-idx="${idx}">
-          <span class="chip-dots">
-            <i style="background:${t.fx[0]}"></i>
-            <i style="background:${t.fx[1]}"></i>
-            <i style="background:${t.fx[2]}"></i>
-          </span>
-          <span class="chip-label">${String(idx + 1).padStart(2, '0')} · ${t.name}</span>
-        </button>`
-    )
-    .join('');
-
-  container.querySelectorAll('.theme-chip').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      applyTheme(Number(btn.dataset.themeIdx));
-    });
-  });
-}
-
-renderThemeChips(themeGridAcid, 'acid');
-renderThemeChips(themeGridNeo, 'neo');
-
-if (themeToggleBtn && themeDock) {
-  themeToggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = !themeDock.hasAttribute('hidden');
-    if (open) {
-      themeDock.setAttribute('hidden', '');
-      themeToggleBtn.setAttribute('aria-expanded', 'false');
-    } else {
-      themeDock.removeAttribute('hidden');
-      themeToggleBtn.setAttribute('aria-expanded', 'true');
-    }
-  });
-}
-navNextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
-prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex - 1); });
-nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
-shuffleBtn?.addEventListener('click', (e) => {
-  e.stopPropagation();
-  let next = Math.floor(Math.random() * THEMES.length);
-  if (next === activeThemeIndex) next = (activeThemeIndex + 1) % THEMES.length;
-  applyTheme(next);
-});
-
-let initialThemeIdx = 0;
-try {
-  const urlTheme = new URLSearchParams(window.location.search).get('theme');
-  const savedTheme = localStorage.getItem('dpr_theme_v2');
-  const lookup = urlTheme || savedTheme;
-  const found = THEMES.findIndex((t) => t.id === lookup);
-  if (found >= 0) initialThemeIdx = found;
-} catch (_) {}
-applyTheme(initialThemeIdx, false);
   if (running) raf = requestAnimationFrame(stepArena);
 }
 
@@ -1929,7 +1779,15 @@ function applyTheme(idx, burst = true) {
   renderProject(activeProjectKey);
   drawArena();
   try { localStorage.setItem('dpr_theme_v2', t.id); } catch (_) {}
-  if (burst) triggerBurst(24);
+  if (burst) {
+    document.body.classList.remove('theme-switching');
+    void document.body.offsetWidth;
+    document.body.classList.add('theme-switching');
+    setTimeout(() => document.body.classList.remove('theme-switching'), 460);
+    const rect = (navNextBtn || themeToggleBtn)?.getBoundingClientRect();
+    if (rect) triggerShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, 340);
+    triggerBurst(26);
+  }
 }
 
 function renderThemeChips(container, groupName) {

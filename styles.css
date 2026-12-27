@@ -861,8 +861,11 @@ body {
 .footer-socials a:hover { color: var(--eyebrow-fg); }
 
 /* Reveals */
-.reveal { opacity: 0; transform: translateY(18px) scale(0.98); animation: popUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: var(--delay, 0s); }
-@keyframes popUp { to { opacity: 1; transform: translateY(0) scale(1); } }
+.reveal { animation: popUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) both; }
+@keyframes popUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .reveal-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .reveal-scroll.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -1063,4 +1066,153 @@ html:root[data-style="poster"] .ryg-text { filter: drop-shadow(0 2px 0 #111216);
 :root[data-style="prism"] { --radius: 22px; --alt-blur: blur(22px); }
 :root[data-style="prism"] .bento-card {
   box-shadow: 0 0 0 1px rgba(204, 255, 0, 0.25), 0 0 34px rgba(0, 245, 212, 0.14), 0 18px 46px rgba(0, 0, 0, 0.58);
+}
+
+/* ==========================================================================
+   SIGNATURE KINETIC & PER-STYLE ANIMATIONS (ACID SERIES)
+   ========================================================================== */
+@keyframes buttonGleam {
+  0% { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(240%) skewX(-24deg); }
+}
+@keyframes themeSnap {
+  0% { transform: scale(0.992); opacity: 0.92; }
+  55% { transform: scale(1.006); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes glassBreathe {
+  0%, 100% { border-color: rgba(184, 255, 0, 0.28); }
+  50% { border-color: rgba(0, 245, 212, 0.56); }
+}
+@keyframes hudRadar {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes hudLock {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(163, 255, 18, 0.18), 0 14px 36px rgba(0, 0, 0, 0.55); }
+  50% { box-shadow: 0 0 0 1px rgba(0, 255, 213, 0.48), 0 0 26px rgba(163, 255, 18, 0.18); }
+}
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 72px 72px, 72px 72px, 0 0; }
+}
+@keyframes chromeSheen {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 42px rgba(0, 0, 0, 0.5); }
+  50% { box-shadow: inset 0 2px 0 rgba(0, 229, 255, 0.55), 0 22px 50px rgba(0, 229, 255, 0.14); }
+}
+@keyframes crtHum {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.99; }
+  50% { opacity: 0.965; }
+  52% { opacity: 1; }
+}
+@keyframes haloOrb {
+  0%, 100% { box-shadow: 0 0 28px rgba(212, 255, 0, 0.14), 0 16px 40px rgba(0, 0, 0, 0.55); }
+  50% { box-shadow: 0 0 42px rgba(255, 61, 240, 0.24), 0 18px 44px rgba(34, 243, 255, 0.16); }
+}
+@keyframes posterCrawl {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 32px 32px, 0 0; }
+}
+@keyframes blueprintDash {
+  0%, 100% { border-color: rgba(0, 229, 255, 0.44); box-shadow: 0 14px 34px rgba(0, 6, 18, 0.5); }
+  50% { border-color: rgba(184, 255, 0, 0.62); box-shadow: 0 0 24px rgba(0, 229, 255, 0.22); }
+}
+@keyframes duotonePulse {
+  0%, 100% { border-color: rgba(204, 255, 0, 0.42); }
+  50% { border-color: rgba(255, 255, 255, 0.72); }
+}
+@keyframes prismShift {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(204, 255, 0, 0.28), 0 0 32px rgba(0, 245, 212, 0.15), 0 18px 46px rgba(0, 0, 0, 0.58); }
+  33% { box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.4), 0 0 38px rgba(168, 85, 247, 0.24), 0 18px 46px rgba(0, 0, 0, 0.58); }
+  66% { box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.4), 0 0 38px rgba(204, 255, 0, 0.22), 0 18px 46px rgba(0, 0, 0, 0.58); }
+}
+@keyframes barSheen {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+  100% { filter: brightness(1); }
+}
+
+.btn-vivid::after,
+.nav-resume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-160%) skewX(-24deg);
+  pointer-events: none;
+}
+.btn-vivid:hover::after,
+.nav-resume:hover::after {
+  animation: buttonGleam 0.65s ease;
+}
+
+.bar-fill {
+  animation: barSheen 2.4s ease-in-out infinite;
+}
+
+body.theme-switching .bento-card {
+  animation: themeSnap 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-style="glass"] .bento-card {
+  animation: glassBreathe 5.5s ease-in-out infinite;
+}
+:root[data-style="hud"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  pointer-events: none;
+  z-index: 89;
+  background: linear-gradient(180deg, transparent 0%, rgba(163, 255, 18, 0.09) 92%, rgba(0, 255, 213, 0.36) 100%);
+  animation: hudRadar 6.5s linear infinite;
+}
+:root[data-style="hud"] .bento-card {
+  animation: hudLock 3.6s ease-in-out infinite;
+}
+:root[data-style="swiss"] body {
+  animation: gridDrift 18s linear infinite;
+}
+:root[data-style="chrome"] .bento-card {
+  animation: chromeSheen 4.4s ease-in-out infinite;
+}
+:root[data-style="crt"] main,
+:root[data-style="crt"] .nav-pill {
+  animation: crtHum 4.8s steps(2, end) infinite;
+}
+:root[data-style="halo"] .bento-card {
+  animation: haloOrb 4.8s ease-in-out infinite;
+}
+:root[data-style="poster"] body {
+  animation: posterCrawl 14s linear infinite;
+}
+:root[data-style="blueprint"] body {
+  animation: gridDrift 16s linear infinite;
+}
+:root[data-style="blueprint"] .bento-card {
+  animation: blueprintDash 4.2s ease-in-out infinite;
+}
+:root[data-style="duotone"] .bento-card {
+  animation: duotonePulse 3.4s ease-in-out infinite;
+}
+:root[data-style="prism"] .bento-card {
+  animation: prismShift 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill,
+  body.theme-switching .bento-card,
+  :root[data-style] .bento-card,
+  :root[data-style] body,
+  :root[data-style] main,
+  :root[data-style] .nav-pill,
+  :root[data-style="hud"] body::before {
+    animation: none !important;
+  }
 }
