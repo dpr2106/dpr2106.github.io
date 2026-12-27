@@ -1,8 +1,610 @@
-// 0. 10 Neo-Kinetic Vibrant Themes
+// 0. 10 Non-Neo Acid Styles + 10 Neo-Kinetic Vibrant Themes
 const THEMES = [
+  {
+    id: 'acid-glass',
+    name: 'Acid Glass',
+    group: 'acid',
+    style: 'glass',
+    fx: ['#b8ff00', '#00f5d4', '#ff2a85', '#e4ff4d'],
+    arenaBg: '#070a10',
+    vars: {
+      '--bg': '#07090f',
+      '--body-bg': 'radial-gradient(circle at 18% 12%, rgba(184, 255, 0, 0.14), transparent 42%), radial-gradient(circle at 82% 28%, rgba(0, 245, 212, 0.13), transparent 45%), linear-gradient(155deg, #07090f 0%, #0d1322 54%, #08171a 100%)',
+      '--grid-line': 'rgba(184, 255, 0, 0.05)',
+      '--surface': 'rgba(16, 22, 34, 0.72)',
+      '--surface-alt': 'rgba(255, 255, 255, 0.06)',
+      '--text': '#f4f7fb',
+      '--text-muted': '#a3b3c6',
+      '--border-ink': 'rgba(184, 255, 0, 0.34)',
+      '--shadow-ink': 'rgba(0, 0, 0, 0.5)',
+      '--nav-bg': 'rgba(14, 19, 30, 0.72)',
+      '--c1': '#ff2a85',
+      '--c1-dark': '#d81b68',
+      '--c1-fg': '#ffffff',
+      '--c2': '#b8ff00',
+      '--c2-bright': '#d2ff4d',
+      '--c2-fg': '#070a10',
+      '--c3': '#00f5d4',
+      '--c3-soft': '#54ffea',
+      '--c3-fg': '#041d1b',
+      '--blob-1': '#b8ff00',
+      '--blob-2': '#00f5d4',
+      '--blob-3': '#ff2a85',
+      '--blob-opacity': '0.28',
+      '--chip-bg': 'rgba(184, 255, 0, 0.12)',
+      '--chip-fg': '#d9ff66',
+      '--eyebrow-fg': '#b8ff00',
+      '--terminal-bg': 'rgba(8, 12, 20, 0.88)',
+      '--terminal-border': 'rgba(0, 245, 212, 0.32)',
+      '--terminal-fg': '#f4f7fb',
+      '--terminal-muted': '#9cb0c9',
+      '--stripe-1': 'rgba(255, 42, 133, 0.14)',
+      '--stripe-2': 'rgba(184, 255, 0, 0.12)',
+      '--stripe-3': 'rgba(0, 245, 212, 0.12)',
+      '--stripe-4': 'rgba(255, 255, 255, 0.05)',
+      '--stripe-fg': '#f4f7fb',
+      '--footer-grad': 'linear-gradient(130deg, rgba(18, 25, 38, 0.85) 0%, rgba(36, 16, 36, 0.82) 52%, rgba(10, 34, 34, 0.85) 100%)',
+      '--footer-fg': '#f4f7fb',
+      '--alt-card-1': 'rgba(255, 42, 133, 0.13)',
+      '--alt-card-2': 'rgba(184, 255, 0, 0.11)',
+      '--alt-card-3': 'rgba(0, 245, 212, 0.11)',
+      '--alt-shadow': '0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+      '--alt-shadow-hover': '0 24px 56px rgba(184, 255, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+      '--alt-nav-shadow': '0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+      '--alt-glow': '0 10px 28px rgba(184, 255, 0, 0.22)',
+    },
+    stages: {
+      arbiter: ['#ff2a85', 'rgba(32, 14, 28, 0.82)'],
+      tinytrain: ['#b8ff00', 'rgba(20, 28, 12, 0.82)'],
+      reliability: ['#00f5d4', 'rgba(10, 28, 30, 0.82)'],
+      cf2291: ['#d2ff4d', 'rgba(16, 28, 20, 0.82)'],
+    },
+  },
+  {
+    id: 'acid-hud',
+    name: 'Mecha Acid HUD',
+    group: 'acid',
+    style: 'hud',
+    fx: ['#a3ff12', '#ffb800', '#00ffd5', '#ff3b5c'],
+    arenaBg: '#060a0c',
+    vars: {
+      '--bg': '#060a0c',
+      '--body-bg': 'linear-gradient(155deg, #060a0c 0%, #091518 50%, #0b160c 100%)',
+      '--grid-line': 'rgba(163, 255, 18, 0.085)',
+      '--surface': 'rgba(10, 18, 20, 0.88)',
+      '--surface-alt': 'rgba(18, 32, 34, 0.9)',
+      '--text': '#ecfeff',
+      '--text-muted': '#8fb3b8',
+      '--border-ink': 'rgba(163, 255, 18, 0.52)',
+      '--shadow-ink': '#000000',
+      '--nav-bg': 'rgba(8, 15, 17, 0.88)',
+      '--c1': '#ff3b5c',
+      '--c1-dark': '#d91e42',
+      '--c1-fg': '#ffffff',
+      '--c2': '#a3ff12',
+      '--c2-bright': '#c1ff54',
+      '--c2-fg': '#060a0c',
+      '--c3': '#00ffd5',
+      '--c3-soft': '#5cffea',
+      '--c3-fg': '#031c18',
+      '--blob-1': '#a3ff12',
+      '--blob-2': '#00ffd5',
+      '--blob-3': '#ffb800',
+      '--blob-opacity': '0.18',
+      '--chip-bg': 'rgba(163, 255, 18, 0.14)',
+      '--chip-fg': '#a3ff12',
+      '--eyebrow-fg': '#00ffd5',
+      '--terminal-bg': '#050a0b',
+      '--terminal-border': 'rgba(0, 255, 213, 0.42)',
+      '--terminal-fg': '#e6fff9',
+      '--terminal-muted': '#7eb8b2',
+      '--stripe-1': 'rgba(255, 59, 92, 0.15)',
+      '--stripe-2': 'rgba(163, 255, 18, 0.12)',
+      '--stripe-3': 'rgba(0, 255, 213, 0.12)',
+      '--stripe-4': 'rgba(255, 184, 0, 0.1)',
+      '--stripe-fg': '#ecfeff',
+      '--footer-grad': 'linear-gradient(125deg, #0a1416 0%, #101f12 55%, #1c1016 100%)',
+      '--footer-fg': '#ecfeff',
+      '--alt-card-1': 'rgba(255, 59, 92, 0.14)',
+      '--alt-card-2': 'rgba(163, 255, 18, 0.11)',
+      '--alt-card-3': 'rgba(0, 255, 213, 0.11)',
+      '--alt-shadow': '0 0 0 1px rgba(163, 255, 18, 0.18), 0 14px 36px rgba(0, 0, 0, 0.55)',
+      '--alt-shadow-hover': '0 0 24px rgba(163, 255, 18, 0.2), 0 18px 44px rgba(0, 0, 0, 0.65)',
+      '--alt-nav-shadow': '0 0 20px rgba(0, 255, 213, 0.14)',
+      '--alt-glow': '0 0 20px rgba(163, 255, 18, 0.28)',
+    },
+    stages: {
+      arbiter: ['#ff3b5c', '#1a0b10'],
+      tinytrain: ['#a3ff12', '#101c09'],
+      reliability: ['#00ffd5', '#071c1b'],
+      cf2291: ['#ffb800', '#1c1506'],
+    },
+  },
+  {
+    id: 'acid-swiss',
+    name: 'Swiss Acid Grid',
+    group: 'acid',
+    style: 'swiss',
+    fx: ['#d9ff00', '#ff4d3d', '#5effd6', '#ffffff'],
+    arenaBg: '#0b0c0e',
+    vars: {
+      '--bg': '#0b0c0e',
+      '--body-bg': 'linear-gradient(180deg, #0b0c0e 0%, #111318 100%)',
+      '--grid-line': 'rgba(217, 255, 0, 0.08)',
+      '--surface': '#13151a',
+      '--surface-alt': '#1c1f27',
+      '--text': '#f5f6f2',
+      '--text-muted': '#9ea3ad',
+      '--border-ink': 'rgba(217, 255, 0, 0.42)',
+      '--shadow-ink': '#000000',
+      '--nav-bg': 'rgba(19, 21, 26, 0.94)',
+      '--c1': '#ff4d3d',
+      '--c1-dark': '#d93626',
+      '--c1-fg': '#ffffff',
+      '--c2': '#d9ff00',
+      '--c2-bright': '#e8ff5c',
+      '--c2-fg': '#0b0c0e',
+      '--c3': '#5effd6',
+      '--c3-soft': '#8fffe3',
+      '--c3-fg': '#061d17',
+      '--blob-1': '#d9ff00',
+      '--blob-2': '#ff4d3d',
+      '--blob-3': '#5effd6',
+      '--blob-opacity': '0.1',
+      '--chip-bg': '#1d2210',
+      '--chip-fg': '#d9ff00',
+      '--eyebrow-fg': '#d9ff00',
+      '--terminal-bg': '#090a0d',
+      '--terminal-border': 'rgba(255, 255, 255, 0.22)',
+      '--terminal-fg': '#f5f6f2',
+      '--terminal-muted': '#9ea3ad',
+      '--stripe-1': 'rgba(255, 77, 61, 0.14)',
+      '--stripe-2': 'rgba(217, 255, 0, 0.12)',
+      '--stripe-3': 'rgba(94, 255, 214, 0.12)',
+      '--stripe-4': 'rgba(255, 255, 255, 0.05)',
+      '--stripe-fg': '#f5f6f2',
+      '--footer-grad': 'linear-gradient(90deg, #16181f 0%, #222611 55%, #241312 100%)',
+      '--footer-fg': '#f5f6f2',
+      '--alt-card-1': 'rgba(255, 77, 61, 0.14)',
+      '--alt-card-2': 'rgba(217, 255, 0, 0.12)',
+      '--alt-card-3': 'rgba(94, 255, 214, 0.12)',
+      '--alt-shadow': '0 12px 30px rgba(0, 0, 0, 0.5)',
+      '--alt-shadow-hover': '0 18px 40px rgba(217, 255, 0, 0.14)',
+      '--alt-nav-shadow': '0 8px 24px rgba(0, 0, 0, 0.5)',
+      '--alt-glow': '0 0 0 1px #d9ff00',
+    },
+    stages: {
+      arbiter: ['#ff4d3d', '#1c1211'],
+      tinytrain: ['#d9ff00', '#181c0c'],
+      reliability: ['#5effd6', '#0e1d1a'],
+      cf2291: ['#d9ff00', '#161a10'],
+    },
+  },
+  {
+    id: 'acid-chrome',
+    name: 'Liquid Chrome',
+    group: 'acid',
+    style: 'chrome',
+    fx: ['#c4ff00', '#00e5ff', '#c084fc', '#f8fafc'],
+    arenaBg: '#0b0e14',
+    vars: {
+      '--bg': '#0c0f16',
+      '--body-bg': 'linear-gradient(150deg, #0c0f16 0%, #151b26 48%, #0e1a24 100%)',
+      '--grid-line': 'rgba(226, 232, 240, 0.055)',
+      '--surface': 'rgba(22, 28, 38, 0.82)',
+      '--surface-alt': 'rgba(38, 47, 64, 0.85)',
+      '--text': '#f8fafc',
+      '--text-muted': '#cbd5e1',
+      '--border-ink': 'rgba(226, 232, 240, 0.34)',
+      '--shadow-ink': '#020408',
+      '--nav-bg': 'rgba(20, 26, 36, 0.84)',
+      '--c1': '#c084fc',
+      '--c1-dark': '#9333ea',
+      '--c1-fg': '#ffffff',
+      '--c2': '#c4ff00',
+      '--c2-bright': '#dbff5c',
+      '--c2-fg': '#0b0e14',
+      '--c3': '#00e5ff',
+      '--c3-soft': '#70f2ff',
+      '--c3-fg': '#031d24',
+      '--blob-1': '#c4ff00',
+      '--blob-2': '#00e5ff',
+      '--blob-3': '#c084fc',
+      '--blob-opacity': '0.22',
+      '--chip-bg': 'rgba(226, 232, 240, 0.12)',
+      '--chip-fg': '#e4ff7a',
+      '--eyebrow-fg': '#00e5ff',
+      '--terminal-bg': '#090d14',
+      '--terminal-border': 'rgba(226, 232, 240, 0.28)',
+      '--terminal-fg': '#f8fafc',
+      '--terminal-muted': '#94a3b8',
+      '--stripe-1': 'rgba(192, 132, 252, 0.14)',
+      '--stripe-2': 'rgba(196, 255, 0, 0.12)',
+      '--stripe-3': 'rgba(0, 229, 255, 0.12)',
+      '--stripe-4': 'rgba(255, 255, 255, 0.08)',
+      '--stripe-fg': '#f8fafc',
+      '--footer-grad': 'linear-gradient(135deg, #1b2230 0%, #241b35 55%, #122933 100%)',
+      '--footer-fg': '#f8fafc',
+      '--alt-card-1': 'rgba(192, 132, 252, 0.14)',
+      '--alt-card-2': 'rgba(196, 255, 0, 0.12)',
+      '--alt-card-3': 'rgba(0, 229, 255, 0.12)',
+      '--alt-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 18px 42px rgba(0, 0, 0, 0.5)',
+      '--alt-shadow-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 24px 54px rgba(0, 229, 255, 0.18)',
+      '--alt-nav-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 30px rgba(0, 0, 0, 0.45)',
+      '--alt-glow': '0 0 24px rgba(0, 229, 255, 0.25)',
+    },
+    stages: {
+      arbiter: ['#c084fc', '#1a1526'],
+      tinytrain: ['#c4ff00', '#171f0f'],
+      reliability: ['#00e5ff', '#0d1e26'],
+      cf2291: ['#f8fafc', '#181e28'],
+    },
+  },
+  {
+    id: 'acid-crt',
+    name: 'Phosphor CRT',
+    group: 'acid',
+    style: 'crt',
+    fx: ['#00ff66', '#c8ff00', '#ffb000', '#38ff9c'],
+    arenaBg: '#030804',
+    vars: {
+      '--bg': '#030905',
+      '--body-bg': 'radial-gradient(circle at 50% 30%, #07190c 0%, #030905 70%)',
+      '--grid-line': 'rgba(0, 255, 102, 0.085)',
+      '--surface': '#07140b',
+      '--surface-alt': '#0d2213',
+      '--text': '#d9ffe3',
+      '--text-muted': '#7ed99b',
+      '--border-ink': 'rgba(0, 255, 102, 0.46)',
+      '--shadow-ink': '#000000',
+      '--nav-bg': 'rgba(6, 18, 9, 0.92)',
+      '--c1': '#ffb000',
+      '--c1-dark': '#d98b00',
+      '--c1-fg': '#040a05',
+      '--c2': '#c8ff00',
+      '--c2-bright': '#dbff52',
+      '--c2-fg': '#040a05',
+      '--c3': '#00ff66',
+      '--c3-soft': '#5cff9d',
+      '--c3-fg': '#021a0b',
+      '--blob-1': '#00ff66',
+      '--blob-2': '#c8ff00',
+      '--blob-3': '#00cc52',
+      '--blob-opacity': '0.16',
+      '--chip-bg': 'rgba(0, 255, 102, 0.14)',
+      '--chip-fg': '#5cff9d',
+      '--eyebrow-fg': '#00ff66',
+      '--terminal-bg': '#020804',
+      '--terminal-border': 'rgba(0, 255, 102, 0.45)',
+      '--terminal-fg': '#d9ffe3',
+      '--terminal-muted': '#6ec98a',
+      '--stripe-1': 'rgba(255, 176, 0, 0.14)',
+      '--stripe-2': 'rgba(200, 255, 0, 0.12)',
+      '--stripe-3': 'rgba(0, 255, 102, 0.14)',
+      '--stripe-4': 'rgba(0, 255, 102, 0.06)',
+      '--stripe-fg': '#d9ffe3',
+      '--footer-grad': 'linear-gradient(125deg, #06140a 0%, #0b2410 55%, #1a1f08 100%)',
+      '--footer-fg': '#d9ffe3',
+      '--alt-card-1': 'rgba(255, 176, 0, 0.13)',
+      '--alt-card-2': 'rgba(200, 255, 0, 0.11)',
+      '--alt-card-3': 'rgba(0, 255, 102, 0.12)',
+      '--alt-shadow': 'inset 0 0 0 1px rgba(0, 255, 102, 0.18), 0 0 26px rgba(0, 255, 102, 0.09)',
+      '--alt-shadow-hover': '0 0 32px rgba(0, 255, 102, 0.22)',
+      '--alt-nav-shadow': '0 0 20px rgba(0, 255, 102, 0.16)',
+      '--alt-glow': '0 0 20px rgba(0, 255, 102, 0.32)',
+    },
+    stages: {
+      arbiter: ['#ffb000', '#161405'],
+      tinytrain: ['#c8ff00', '#0f1806'],
+      reliability: ['#00ff66', '#051a0c'],
+      cf2291: ['#5cff9d', '#071a0e'],
+    },
+  },
+  {
+    id: 'acid-halo',
+    name: 'Neon Acid Halo',
+    group: 'acid',
+    style: 'halo',
+    fx: ['#d4ff00', '#ff3df0', '#22f3ff', '#8b5cf6'],
+    arenaBg: '#080714',
+    vars: {
+      '--bg': '#080714',
+      '--body-bg': 'radial-gradient(circle at 20% 20%, rgba(212, 255, 0, 0.16), transparent 40%), radial-gradient(circle at 80% 70%, rgba(255, 61, 240, 0.18), transparent 45%), linear-gradient(155deg, #080714 0%, #140b29 55%, #071926 100%)',
+      '--grid-line': 'rgba(212, 255, 0, 0.055)',
+      '--surface': 'rgba(18, 14, 36, 0.78)',
+      '--surface-alt': 'rgba(34, 24, 64, 0.82)',
+      '--text': '#fbfaff',
+      '--text-muted': '#c0b6e8',
+      '--border-ink': 'rgba(212, 255, 0, 0.42)',
+      '--shadow-ink': '#03020a',
+      '--nav-bg': 'rgba(18, 14, 36, 0.8)',
+      '--c1': '#ff3df0',
+      '--c1-dark': '#d91ec9',
+      '--c1-fg': '#ffffff',
+      '--c2': '#d4ff00',
+      '--c2-bright': '#e5ff59',
+      '--c2-fg': '#090714',
+      '--c3': '#22f3ff',
+      '--c3-soft': '#78f8ff',
+      '--c3-fg': '#041d24',
+      '--blob-1': '#d4ff00',
+      '--blob-2': '#ff3df0',
+      '--blob-3': '#22f3ff',
+      '--blob-opacity': '0.3',
+      '--chip-bg': 'rgba(212, 255, 0, 0.14)',
+      '--chip-fg': '#e8ff66',
+      '--eyebrow-fg': '#22f3ff',
+      '--terminal-bg': 'rgba(11, 8, 24, 0.9)',
+      '--terminal-border': 'rgba(255, 61, 240, 0.36)',
+      '--terminal-fg': '#fbfaff',
+      '--terminal-muted': '#b5a8e0',
+      '--stripe-1': 'rgba(255, 61, 240, 0.16)',
+      '--stripe-2': 'rgba(212, 255, 0, 0.13)',
+      '--stripe-3': 'rgba(34, 243, 255, 0.14)',
+      '--stripe-4': 'rgba(139, 92, 246, 0.14)',
+      '--stripe-fg': '#fbfaff',
+      '--footer-grad': 'linear-gradient(125deg, #1b1138 0%, #301138 52%, #0e2836 100%)',
+      '--footer-fg': '#fbfaff',
+      '--alt-card-1': 'rgba(255, 61, 240, 0.14)',
+      '--alt-card-2': 'rgba(212, 255, 0, 0.12)',
+      '--alt-card-3': 'rgba(34, 243, 255, 0.12)',
+      '--alt-shadow': '0 0 34px rgba(212, 255, 0, 0.13), 0 18px 42px rgba(0, 0, 0, 0.56)',
+      '--alt-shadow-hover': '0 0 42px rgba(255, 61, 240, 0.25), 0 22px 50px rgba(0, 0, 0, 0.65)',
+      '--alt-nav-shadow': '0 0 28px rgba(212, 255, 0, 0.18)',
+      '--alt-glow': '0 0 28px rgba(212, 255, 0, 0.3)',
+    },
+    stages: {
+      arbiter: ['#ff3df0', '#240e29'],
+      tinytrain: ['#d4ff00', '#1a1e0e'],
+      reliability: ['#22f3ff', '#0a2029'],
+      cf2291: ['#d4ff00', '#19142c'],
+    },
+  },
+  {
+    id: 'acid-poster',
+    name: 'Rave Poster',
+    group: 'acid',
+    style: 'poster',
+    fx: ['#ff1f7a', '#b6e600', '#00b87a', '#111216'],
+    arenaBg: '#12150f',
+    vars: {
+      '--bg': '#f4ffe0',
+      '--body-bg': 'linear-gradient(155deg, #f4ffe0 0%, #e4ff94 52%, #ffe0ee 100%)',
+      '--grid-line': 'rgba(17, 18, 22, 0.08)',
+      '--surface': '#fbfff0',
+      '--surface-alt': '#ecffb8',
+      '--text': '#111216',
+      '--text-muted': '#2f3624',
+      '--border-ink': '#111216',
+      '--shadow-ink': '#111216',
+      '--nav-bg': 'rgba(251, 255, 240, 0.92)',
+      '--c1': '#e60067',
+      '--c1-dark': '#b30050',
+      '--c1-fg': '#ffffff',
+      '--c2': '#d8ff00',
+      '--c2-bright': '#e8ff5c',
+      '--c2-fg': '#111216',
+      '--c3': '#00d98b',
+      '--c3-soft': '#5effc4',
+      '--c3-fg': '#052417',
+      '--blob-1': '#d8ff00',
+      '--blob-2': '#ff1f7a',
+      '--blob-3': '#00e096',
+      '--blob-opacity': '0.36',
+      '--chip-bg': '#e2ff7a',
+      '--chip-fg': '#111216',
+      '--eyebrow-fg': '#b30050',
+      '--terminal-bg': '#111216',
+      '--terminal-border': '#2e3322',
+      '--terminal-fg': '#f4ffe0',
+      '--terminal-muted': '#bdd49c',
+      '--stripe-1': '#ffd6e7',
+      '--stripe-2': '#e8ff66',
+      '--stripe-3': '#ccffea',
+      '--stripe-4': '#eef5dc',
+      '--stripe-fg': '#111216',
+      '--footer-grad': 'linear-gradient(120deg, #e8ff66 0%, #c7ffea 55%, #ffd1e5 100%)',
+      '--footer-fg': '#111216',
+      '--alt-card-1': '#ffe0ed',
+      '--alt-card-2': '#e8ff66',
+      '--alt-card-3': '#dfffe9',
+      '--alt-shadow': '0 10px 26px rgba(17, 18, 22, 0.08)',
+      '--alt-shadow-hover': '0 16px 34px rgba(17, 18, 22, 0.14)',
+      '--alt-nav-shadow': '0 8px 22px rgba(17, 18, 22, 0.1)',
+      '--alt-glow': '0 6px 18px rgba(230, 0, 103, 0.18)',
+    },
+    stages: {
+      arbiter: ['#e60067', '#ffe3ef'],
+      tinytrain: ['#8db800', '#f4ffbd'],
+      reliability: ['#00b87a', '#dcffef'],
+      cf2291: ['#111216', '#e8ff66'],
+    },
+  },
+  {
+    id: 'acid-blueprint',
+    name: 'CAD Acid Spec',
+    group: 'acid',
+    style: 'blueprint',
+    fx: ['#b8ff00', '#00e5ff', '#ff4d73', '#93c5fd'],
+    arenaBg: '#040e1c',
+    vars: {
+      '--bg': '#061224',
+      '--body-bg': 'linear-gradient(155deg, #061224 0%, #091d38 55%, #061926 100%)',
+      '--grid-line': 'rgba(0, 229, 255, 0.1)',
+      '--surface': 'rgba(9, 24, 48, 0.84)',
+      '--surface-alt': 'rgba(15, 38, 72, 0.88)',
+      '--text': '#eef8ff',
+      '--text-muted': '#8ec5e8',
+      '--border-ink': 'rgba(0, 229, 255, 0.5)',
+      '--shadow-ink': '#020710',
+      '--nav-bg': 'rgba(8, 22, 44, 0.88)',
+      '--c1': '#ff4d73',
+      '--c1-dark': '#e11d48',
+      '--c1-fg': '#ffffff',
+      '--c2': '#b8ff00',
+      '--c2-bright': '#d2ff4d',
+      '--c2-fg': '#061224',
+      '--c3': '#00e5ff',
+      '--c3-soft': '#67f0ff',
+      '--c3-fg': '#031d26',
+      '--blob-1': '#00e5ff',
+      '--blob-2': '#b8ff00',
+      '--blob-3': '#3b82f6',
+      '--blob-opacity': '0.18',
+      '--chip-bg': 'rgba(0, 229, 255, 0.14)',
+      '--chip-fg': '#7ff2ff',
+      '--eyebrow-fg': '#b8ff00',
+      '--terminal-bg': '#040d1b',
+      '--terminal-border': 'rgba(0, 229, 255, 0.45)',
+      '--terminal-fg': '#eef8ff',
+      '--terminal-muted': '#8ec5e8',
+      '--stripe-1': 'rgba(255, 77, 115, 0.15)',
+      '--stripe-2': 'rgba(184, 255, 0, 0.12)',
+      '--stripe-3': 'rgba(0, 229, 255, 0.14)',
+      '--stripe-4': 'rgba(147, 197, 253, 0.1)',
+      '--stripe-fg': '#eef8ff',
+      '--footer-grad': 'linear-gradient(125deg, #091d38 0%, #0d2b45 55%, #162417 100%)',
+      '--footer-fg': '#eef8ff',
+      '--alt-card-1': 'rgba(255, 77, 115, 0.14)',
+      '--alt-card-2': 'rgba(184, 255, 0, 0.11)',
+      '--alt-card-3': 'rgba(0, 229, 255, 0.12)',
+      '--alt-shadow': '0 14px 34px rgba(0, 6, 18, 0.5)',
+      '--alt-shadow-hover': '0 18px 42px rgba(0, 229, 255, 0.18)',
+      '--alt-nav-shadow': '0 10px 28px rgba(0, 6, 18, 0.5)',
+      '--alt-glow': '0 0 22px rgba(0, 229, 255, 0.28)',
+    },
+    stages: {
+      arbiter: ['#ff4d73', '#1c1024'],
+      tinytrain: ['#b8ff00', '#102216'],
+      reliability: ['#00e5ff', '#092236'],
+      cf2291: ['#67f0ff', '#0a1f36'],
+    },
+  },
+  {
+    id: 'acid-duotone',
+    name: 'Noir Duotone',
+    group: 'acid',
+    style: 'duotone',
+    fx: ['#ccff00', '#ffffff', '#99cc00', '#e8ff66'],
+    arenaBg: '#050505',
+    vars: {
+      '--bg': '#050505',
+      '--body-bg': 'linear-gradient(160deg, #050505 0%, #0b0d07 55%, #050505 100%)',
+      '--grid-line': 'rgba(204, 255, 0, 0.065)',
+      '--surface': '#0c0d0a',
+      '--surface-alt': '#161811',
+      '--text': '#ffffff',
+      '--text-muted': '#b5bd9e',
+      '--border-ink': 'rgba(204, 255, 0, 0.48)',
+      '--shadow-ink': '#000000',
+      '--nav-bg': 'rgba(10, 11, 8, 0.92)',
+      '--c1': '#ffffff',
+      '--c1-dark': '#d4d9c7',
+      '--c1-fg': '#050505',
+      '--c2': '#ccff00',
+      '--c2-bright': '#e2ff66',
+      '--c2-fg': '#050505',
+      '--c3': '#a8e600',
+      '--c3-soft': '#d2ff4d',
+      '--c3-fg': '#050505',
+      '--blob-1': '#ccff00',
+      '--blob-2': '#ffffff',
+      '--blob-3': '#99cc00',
+      '--blob-opacity': '0.14',
+      '--chip-bg': '#171c0b',
+      '--chip-fg': '#ccff00',
+      '--eyebrow-fg': '#ccff00',
+      '--terminal-bg': '#040503',
+      '--terminal-border': 'rgba(204, 255, 0, 0.36)',
+      '--terminal-fg': '#ffffff',
+      '--terminal-muted': '#a3ad88',
+      '--stripe-1': 'rgba(255, 255, 255, 0.08)',
+      '--stripe-2': 'rgba(204, 255, 0, 0.14)',
+      '--stripe-3': 'rgba(168, 230, 0, 0.11)',
+      '--stripe-4': 'rgba(255, 255, 255, 0.04)',
+      '--stripe-fg': '#ffffff',
+      '--footer-grad': 'linear-gradient(125deg, #0d0e0a 0%, #1b2209 55%, #0d0e0a 100%)',
+      '--footer-fg': '#ffffff',
+      '--alt-card-1': 'rgba(255, 255, 255, 0.08)',
+      '--alt-card-2': 'rgba(204, 255, 0, 0.13)',
+      '--alt-card-3': 'rgba(168, 230, 0, 0.11)',
+      '--alt-shadow': '0 14px 36px rgba(0, 0, 0, 0.65)',
+      '--alt-shadow-hover': '0 18px 44px rgba(204, 255, 0, 0.16)',
+      '--alt-nav-shadow': '0 10px 28px rgba(0, 0, 0, 0.65)',
+      '--alt-glow': '0 0 22px rgba(204, 255, 0, 0.25)',
+    },
+    stages: {
+      arbiter: ['#ffffff', '#121310'],
+      tinytrain: ['#ccff00', '#121608'],
+      reliability: ['#d2ff4d', '#11140a'],
+      cf2291: ['#ccff00', '#0e1108'],
+    },
+  },
+  {
+    id: 'acid-prism',
+    name: 'Acid Prism',
+    group: 'acid',
+    style: 'prism',
+    fx: ['#ccff00', '#00f5d4', '#a855f7', '#ff2e93'],
+    arenaBg: '#090612',
+    vars: {
+      '--bg': '#090612',
+      '--body-bg': 'radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.18), transparent 42%), radial-gradient(circle at 85% 20%, rgba(0, 245, 212, 0.15), transparent 40%), linear-gradient(155deg, #090612 0%, #160c28 52%, #071920 100%)',
+      '--grid-line': 'rgba(0, 245, 212, 0.065)',
+      '--surface': 'rgba(18, 12, 34, 0.78)',
+      '--surface-alt': 'rgba(31, 20, 56, 0.84)',
+      '--text': '#faf7ff',
+      '--text-muted': '#bfb4e6',
+      '--border-ink': 'rgba(0, 245, 212, 0.42)',
+      '--shadow-ink': '#030208',
+      '--nav-bg': 'rgba(16, 11, 30, 0.82)',
+      '--c1': '#ff2e93',
+      '--c1-dark': '#d81b76',
+      '--c1-fg': '#ffffff',
+      '--c2': '#ccff00',
+      '--c2-bright': '#e0ff5e',
+      '--c2-fg': '#090612',
+      '--c3': '#00f5d4',
+      '--c3-soft': '#6bffea',
+      '--c3-fg': '#041f1c',
+      '--blob-1': '#a855f7',
+      '--blob-2': '#ccff00',
+      '--blob-3': '#00f5d4',
+      '--blob-opacity': '0.32',
+      '--chip-bg': 'rgba(168, 85, 247, 0.18)',
+      '--chip-fg': '#e6ff66',
+      '--eyebrow-fg': '#00f5d4',
+      '--terminal-bg': 'rgba(10, 7, 20, 0.9)',
+      '--terminal-border': 'rgba(168, 85, 247, 0.42)',
+      '--terminal-fg': '#faf7ff',
+      '--terminal-muted': '#b9aee0',
+      '--stripe-1': 'rgba(255, 46, 147, 0.15)',
+      '--stripe-2': 'rgba(204, 255, 0, 0.13)',
+      '--stripe-3': 'rgba(0, 245, 212, 0.14)',
+      '--stripe-4': 'rgba(168, 85, 247, 0.16)',
+      '--stripe-fg': '#faf7ff',
+      '--footer-grad': 'linear-gradient(125deg, #1b1033 0%, #2d1130 52%, #0b2929 100%)',
+      '--footer-fg': '#faf7ff',
+      '--alt-card-1': 'rgba(255, 46, 147, 0.14)',
+      '--alt-card-2': 'rgba(204, 255, 0, 0.12)',
+      '--alt-card-3': 'rgba(0, 245, 212, 0.13)',
+      '--alt-shadow': '0 0 0 1px rgba(204, 255, 0, 0.16), 0 0 36px rgba(0, 245, 212, 0.14), 0 18px 46px rgba(0, 0, 0, 0.58)',
+      '--alt-shadow-hover': '0 0 42px rgba(204, 255, 0, 0.24), 0 22px 54px rgba(168, 85, 247, 0.22)',
+      '--alt-nav-shadow': '0 0 24px rgba(0, 245, 212, 0.16)',
+      '--alt-glow': '0 0 26px rgba(0, 245, 212, 0.3)',
+    },
+    stages: {
+      arbiter: ['#ff2e93', '#220e24'],
+      tinytrain: ['#ccff00', '#181c0c'],
+      reliability: ['#00f5d4', '#091f24'],
+      cf2291: ['#a855f7', '#1a102b'],
+    },
+  },
   {
     id: 'sunburst',
     name: 'Neo Sunburst',
+    group: 'neo',
+    style: 'neo',
     fx: ['#ff2e4c', '#ffd426', '#00d27a', '#ff7a00'],
     arenaBg: '#14161f',
     vars: {
@@ -473,6 +1075,10 @@ const THEMES = [
 ];
 
 let activeThemeIndex = 0;
+THEMES.forEach((t) => {
+  if (!t.group) t.group = 'neo';
+  if (!t.style) t.style = 'neo';
+});
 let fxColors = [...THEMES[0].fx];
 let rygPalette = THEMES[0].fx.slice(0, 3);
 let arenaBgColor = THEMES[0].arenaBg;
@@ -971,18 +1577,37 @@ function stepArena() {
 // 9. Theme Studio Switcher Wiring
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const themeDock = document.getElementById('theme-dock');
-const themeGrid = document.getElementById('theme-grid');
+const themeGridAcid = document.getElementById('theme-grid-acid');
+const themeGridNeo = document.getElementById('theme-grid-neo');
 const navThemeName = document.getElementById('nav-theme-name');
+const navNextBtn = document.getElementById('nav-next-btn');
+const dockStyleTag = document.getElementById('dock-style-tag');
 const dockActiveLabel = document.getElementById('dock-active-label');
 const prevBtn = document.getElementById('theme-prev-btn');
 const nextBtn = document.getElementById('theme-next-btn');
 const shuffleBtn = document.getElementById('theme-shuffle-btn');
+
+const OPTIONAL_THEME_VARS = [
+  '--terminal-bg',
+  '--terminal-border',
+  '--terminal-fg',
+  '--terminal-muted',
+  '--alt-card-1',
+  '--alt-card-2',
+  '--alt-card-3',
+  '--alt-shadow',
+  '--alt-shadow-hover',
+  '--alt-nav-shadow',
+  '--alt-glow',
+];
 
 function applyTheme(idx, burst = true) {
   activeThemeIndex = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
   const t = THEMES[activeThemeIndex];
   const root = document.documentElement;
   root.dataset.theme = t.id;
+  root.dataset.style = t.style || 'neo';
+  OPTIONAL_THEME_VARS.forEach((k) => root.style.removeProperty(k));
   Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
 
   fxColors = [...t.fx];
@@ -991,11 +1616,13 @@ function applyTheme(idx, burst = true) {
   floaters.forEach((f, i) => { f.color = fxColors[i % fxColors.length]; });
 
   const num = String(activeThemeIndex + 1).padStart(2, '0');
+  const styleLabel = (t.style || 'neo').toUpperCase();
   if (navThemeName) navThemeName.textContent = `${num} · ${t.name}`;
-  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / 10 · ${t.name}`;
+  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / ${THEMES.length} · ${t.name}`;
+  if (dockStyleTag) dockStyleTag.textContent = `STYLE: ${styleLabel} · 10 ACID + 10 NEO`;
 
-  themeGrid?.querySelectorAll('.theme-chip').forEach((chip, i) => {
-    const on = i === activeThemeIndex;
+  document.querySelectorAll('.theme-chip').forEach((chip) => {
+    const on = Number(chip.dataset.themeIdx) === activeThemeIndex;
     chip.classList.toggle('active', on);
     chip.setAttribute('aria-checked', String(on));
   });
@@ -1006,26 +1633,33 @@ function applyTheme(idx, burst = true) {
   if (burst) triggerBurst(24);
 }
 
-if (themeGrid) {
-  themeGrid.innerHTML = THEMES.map(
-    (t, i) => `
-      <button type="button" role="radio" aria-checked="${i === 0}" class="theme-chip ripple-host" data-theme-idx="${i}">
-        <span class="chip-dots">
-          <i style="background:${t.fx[0]}"></i>
-          <i style="background:${t.fx[1]}"></i>
-          <i style="background:${t.fx[2]}"></i>
-        </span>
-        <span class="chip-label">${String(i + 1).padStart(2, '0')} · ${t.name}</span>
-      </button>`
-  ).join('');
+function renderThemeChips(container, groupName) {
+  if (!container) return;
+  const entries = THEMES.map((t, idx) => ({ t, idx })).filter(({ t }) => t.group === groupName);
+  container.innerHTML = entries
+    .map(
+      ({ t, idx }) => `
+        <button type="button" role="radio" aria-checked="${idx === 0}" class="theme-chip ripple-host" data-theme-idx="${idx}">
+          <span class="chip-dots">
+            <i style="background:${t.fx[0]}"></i>
+            <i style="background:${t.fx[1]}"></i>
+            <i style="background:${t.fx[2]}"></i>
+          </span>
+          <span class="chip-label">${String(idx + 1).padStart(2, '0')} · ${t.name}</span>
+        </button>`
+    )
+    .join('');
 
-  themeGrid.querySelectorAll('.theme-chip').forEach((btn) => {
+  container.querySelectorAll('.theme-chip').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       applyTheme(Number(btn.dataset.themeIdx));
     });
   });
 }
+
+renderThemeChips(themeGridAcid, 'acid');
+renderThemeChips(themeGridNeo, 'neo');
 
 if (themeToggleBtn && themeDock) {
   themeToggleBtn.addEventListener('click', (e) => {
@@ -1040,6 +1674,7 @@ if (themeToggleBtn && themeDock) {
     }
   });
 }
+navNextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex - 1); });
 nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 shuffleBtn?.addEventListener('click', (e) => {
@@ -1105,18 +1740,37 @@ applyTheme(initialThemeIdx, false); return; }
 // 9. Theme Studio Switcher Wiring
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const themeDock = document.getElementById('theme-dock');
-const themeGrid = document.getElementById('theme-grid');
+const themeGridAcid = document.getElementById('theme-grid-acid');
+const themeGridNeo = document.getElementById('theme-grid-neo');
 const navThemeName = document.getElementById('nav-theme-name');
+const navNextBtn = document.getElementById('nav-next-btn');
+const dockStyleTag = document.getElementById('dock-style-tag');
 const dockActiveLabel = document.getElementById('dock-active-label');
 const prevBtn = document.getElementById('theme-prev-btn');
 const nextBtn = document.getElementById('theme-next-btn');
 const shuffleBtn = document.getElementById('theme-shuffle-btn');
+
+const OPTIONAL_THEME_VARS = [
+  '--terminal-bg',
+  '--terminal-border',
+  '--terminal-fg',
+  '--terminal-muted',
+  '--alt-card-1',
+  '--alt-card-2',
+  '--alt-card-3',
+  '--alt-shadow',
+  '--alt-shadow-hover',
+  '--alt-nav-shadow',
+  '--alt-glow',
+];
 
 function applyTheme(idx, burst = true) {
   activeThemeIndex = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
   const t = THEMES[activeThemeIndex];
   const root = document.documentElement;
   root.dataset.theme = t.id;
+  root.dataset.style = t.style || 'neo';
+  OPTIONAL_THEME_VARS.forEach((k) => root.style.removeProperty(k));
   Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
 
   fxColors = [...t.fx];
@@ -1125,11 +1779,13 @@ function applyTheme(idx, burst = true) {
   floaters.forEach((f, i) => { f.color = fxColors[i % fxColors.length]; });
 
   const num = String(activeThemeIndex + 1).padStart(2, '0');
+  const styleLabel = (t.style || 'neo').toUpperCase();
   if (navThemeName) navThemeName.textContent = `${num} · ${t.name}`;
-  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / 10 · ${t.name}`;
+  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / ${THEMES.length} · ${t.name}`;
+  if (dockStyleTag) dockStyleTag.textContent = `STYLE: ${styleLabel} · 10 ACID + 10 NEO`;
 
-  themeGrid?.querySelectorAll('.theme-chip').forEach((chip, i) => {
-    const on = i === activeThemeIndex;
+  document.querySelectorAll('.theme-chip').forEach((chip) => {
+    const on = Number(chip.dataset.themeIdx) === activeThemeIndex;
     chip.classList.toggle('active', on);
     chip.setAttribute('aria-checked', String(on));
   });
@@ -1140,26 +1796,33 @@ function applyTheme(idx, burst = true) {
   if (burst) triggerBurst(24);
 }
 
-if (themeGrid) {
-  themeGrid.innerHTML = THEMES.map(
-    (t, i) => `
-      <button type="button" role="radio" aria-checked="${i === 0}" class="theme-chip ripple-host" data-theme-idx="${i}">
-        <span class="chip-dots">
-          <i style="background:${t.fx[0]}"></i>
-          <i style="background:${t.fx[1]}"></i>
-          <i style="background:${t.fx[2]}"></i>
-        </span>
-        <span class="chip-label">${String(i + 1).padStart(2, '0')} · ${t.name}</span>
-      </button>`
-  ).join('');
+function renderThemeChips(container, groupName) {
+  if (!container) return;
+  const entries = THEMES.map((t, idx) => ({ t, idx })).filter(({ t }) => t.group === groupName);
+  container.innerHTML = entries
+    .map(
+      ({ t, idx }) => `
+        <button type="button" role="radio" aria-checked="${idx === 0}" class="theme-chip ripple-host" data-theme-idx="${idx}">
+          <span class="chip-dots">
+            <i style="background:${t.fx[0]}"></i>
+            <i style="background:${t.fx[1]}"></i>
+            <i style="background:${t.fx[2]}"></i>
+          </span>
+          <span class="chip-label">${String(idx + 1).padStart(2, '0')} · ${t.name}</span>
+        </button>`
+    )
+    .join('');
 
-  themeGrid.querySelectorAll('.theme-chip').forEach((btn) => {
+  container.querySelectorAll('.theme-chip').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       applyTheme(Number(btn.dataset.themeIdx));
     });
   });
 }
+
+renderThemeChips(themeGridAcid, 'acid');
+renderThemeChips(themeGridNeo, 'neo');
 
 if (themeToggleBtn && themeDock) {
   themeToggleBtn.addEventListener('click', (e) => {
@@ -1174,6 +1837,7 @@ if (themeToggleBtn && themeDock) {
     }
   });
 }
+navNextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex - 1); });
 nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 shuffleBtn?.addEventListener('click', (e) => {
@@ -1212,18 +1876,37 @@ drawArena();
 // 9. Theme Studio Switcher Wiring
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const themeDock = document.getElementById('theme-dock');
-const themeGrid = document.getElementById('theme-grid');
+const themeGridAcid = document.getElementById('theme-grid-acid');
+const themeGridNeo = document.getElementById('theme-grid-neo');
 const navThemeName = document.getElementById('nav-theme-name');
+const navNextBtn = document.getElementById('nav-next-btn');
+const dockStyleTag = document.getElementById('dock-style-tag');
 const dockActiveLabel = document.getElementById('dock-active-label');
 const prevBtn = document.getElementById('theme-prev-btn');
 const nextBtn = document.getElementById('theme-next-btn');
 const shuffleBtn = document.getElementById('theme-shuffle-btn');
+
+const OPTIONAL_THEME_VARS = [
+  '--terminal-bg',
+  '--terminal-border',
+  '--terminal-fg',
+  '--terminal-muted',
+  '--alt-card-1',
+  '--alt-card-2',
+  '--alt-card-3',
+  '--alt-shadow',
+  '--alt-shadow-hover',
+  '--alt-nav-shadow',
+  '--alt-glow',
+];
 
 function applyTheme(idx, burst = true) {
   activeThemeIndex = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
   const t = THEMES[activeThemeIndex];
   const root = document.documentElement;
   root.dataset.theme = t.id;
+  root.dataset.style = t.style || 'neo';
+  OPTIONAL_THEME_VARS.forEach((k) => root.style.removeProperty(k));
   Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
 
   fxColors = [...t.fx];
@@ -1232,11 +1915,13 @@ function applyTheme(idx, burst = true) {
   floaters.forEach((f, i) => { f.color = fxColors[i % fxColors.length]; });
 
   const num = String(activeThemeIndex + 1).padStart(2, '0');
+  const styleLabel = (t.style || 'neo').toUpperCase();
   if (navThemeName) navThemeName.textContent = `${num} · ${t.name}`;
-  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / 10 · ${t.name}`;
+  if (dockActiveLabel) dockActiveLabel.textContent = `${num} / ${THEMES.length} · ${t.name}`;
+  if (dockStyleTag) dockStyleTag.textContent = `STYLE: ${styleLabel} · 10 ACID + 10 NEO`;
 
-  themeGrid?.querySelectorAll('.theme-chip').forEach((chip, i) => {
-    const on = i === activeThemeIndex;
+  document.querySelectorAll('.theme-chip').forEach((chip) => {
+    const on = Number(chip.dataset.themeIdx) === activeThemeIndex;
     chip.classList.toggle('active', on);
     chip.setAttribute('aria-checked', String(on));
   });
@@ -1247,26 +1932,33 @@ function applyTheme(idx, burst = true) {
   if (burst) triggerBurst(24);
 }
 
-if (themeGrid) {
-  themeGrid.innerHTML = THEMES.map(
-    (t, i) => `
-      <button type="button" role="radio" aria-checked="${i === 0}" class="theme-chip ripple-host" data-theme-idx="${i}">
-        <span class="chip-dots">
-          <i style="background:${t.fx[0]}"></i>
-          <i style="background:${t.fx[1]}"></i>
-          <i style="background:${t.fx[2]}"></i>
-        </span>
-        <span class="chip-label">${String(i + 1).padStart(2, '0')} · ${t.name}</span>
-      </button>`
-  ).join('');
+function renderThemeChips(container, groupName) {
+  if (!container) return;
+  const entries = THEMES.map((t, idx) => ({ t, idx })).filter(({ t }) => t.group === groupName);
+  container.innerHTML = entries
+    .map(
+      ({ t, idx }) => `
+        <button type="button" role="radio" aria-checked="${idx === 0}" class="theme-chip ripple-host" data-theme-idx="${idx}">
+          <span class="chip-dots">
+            <i style="background:${t.fx[0]}"></i>
+            <i style="background:${t.fx[1]}"></i>
+            <i style="background:${t.fx[2]}"></i>
+          </span>
+          <span class="chip-label">${String(idx + 1).padStart(2, '0')} · ${t.name}</span>
+        </button>`
+    )
+    .join('');
 
-  themeGrid.querySelectorAll('.theme-chip').forEach((btn) => {
+  container.querySelectorAll('.theme-chip').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       applyTheme(Number(btn.dataset.themeIdx));
     });
   });
 }
+
+renderThemeChips(themeGridAcid, 'acid');
+renderThemeChips(themeGridNeo, 'neo');
 
 if (themeToggleBtn && themeDock) {
   themeToggleBtn.addEventListener('click', (e) => {
@@ -1281,6 +1973,7 @@ if (themeToggleBtn && themeDock) {
     }
   });
 }
+navNextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex - 1); });
 nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(activeThemeIndex + 1); });
 shuffleBtn?.addEventListener('click', (e) => {

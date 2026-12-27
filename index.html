@@ -42,10 +42,11 @@
         <a href="#contact" class="nav-item ripple-host">Contact</a>
       </div>
       <div class="nav-right-group">
-        <button type="button" id="theme-toggle-btn" class="nav-theme-btn ripple-host" aria-expanded="false" aria-controls="theme-dock" title="Switch Neo-Kinetic theme">
+        <button type="button" id="theme-toggle-btn" class="nav-theme-btn ripple-host" aria-expanded="false" aria-controls="theme-dock" title="Open 20-Style Studio">
           <span class="theme-swatch-mini" id="nav-swatch"><i></i><i></i><i></i></span>
-          <span id="nav-theme-name">Themes (10)</span>
+          <span id="nav-theme-name">01 · Acid Glass</span>
         </button>
+        <button type="button" id="nav-next-btn" class="nav-next-btn ripple-host" title="Cycle next style">Next ↻</button>
         <button type="button" id="fx-burst-btn" class="nav-fx-btn ripple-host" title="Trigger color burst">Pop FX</button>
         <a href="assets/Prashanth_Rao_Dugyala_Resume.pdf" target="_blank" rel="noopener" class="nav-resume ripple-host">
           Résumé PDF ↗
@@ -53,12 +54,12 @@
       </div>
     </nav>
 
-    <!-- 10-Style Neo-Kinetic Theme Switcher Dock -->
+    <!-- 20-Style Theme Switcher Dock (10 Acid Styles + 10 Neo-Kinetic) -->
     <div class="theme-dock" id="theme-dock" hidden>
       <div class="theme-dock-head">
         <div>
-          <span class="theme-dock-kicker">NEO-KINETIC THEME STUDIO · 10 STYLES</span>
-          <strong id="dock-active-label">01 · Neo Sunburst</strong>
+          <span class="theme-dock-kicker" id="dock-style-tag">STYLE STUDIO · 10 ACID DESIGNS + 10 NEO-KINETIC</span>
+          <strong id="dock-active-label">01 / 20 · Acid Frosted Glass</strong>
         </div>
         <div class="theme-dock-actions">
           <button type="button" id="theme-prev-btn" class="dock-mini-btn ripple-host" title="Previous theme">←</button>
@@ -66,7 +67,10 @@
           <button type="button" id="theme-shuffle-btn" class="dock-mini-btn dock-accent ripple-host">Shuffle</button>
         </div>
       </div>
-      <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Choose portfolio theme"></div>
+      <div class="theme-section-label">10 NEW ACID STYLES (GLASS · HUD · SWISS · CHROME · CRT · HALO · POSTER · CAD · DUOTONE · PRISM)</div>
+      <div class="theme-grid" id="theme-grid-acid" role="radiogroup" aria-label="Choose Acid style"></div>
+      <div class="theme-section-label" style="margin-top:10px">10 NEO-KINETIC STYLES</div>
+      <div class="theme-grid" id="theme-grid-neo" role="radiogroup" aria-label="Choose Neo-Kinetic style"></div>
     </div>
   </header>
 

@@ -227,7 +227,21 @@ body {
   transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .nav-item:hover { background: var(--c2); color: var(--c2-fg); transform: translateY(-1px); }
-.nav-right-group { display: flex; align-items: center; gap: 8px; }
+.nav-right-group { display: flex; align-items: center; gap: 6px; }
+.nav-next-btn {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--c2);
+  color: var(--c2-fg);
+  border: 2px solid var(--border-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.nav-next-btn:hover { background: var(--c3-soft); color: var(--c3-fg); transform: translateY(-2px); }
 .nav-theme-btn {
   display: inline-flex;
   align-items: center;
@@ -320,6 +334,14 @@ body {
   color: var(--text);
 }
 .theme-dock-actions { display: flex; gap: 6px; }
+.theme-section-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
 .dock-mini-btn {
   padding: 5px 11px;
   border-radius: 999px;
@@ -860,4 +882,185 @@ body {
   .metrics-mini, .inspector-stats { grid-template-columns: 1fr; }
   .inspector-stage { padding: 20px; }
   .nav-pill { box-shadow: 0 6px 0 var(--shadow-ink); }
+}
+
+/* ==========================================================================
+   10 NON-NEO ACID DESIGN SYSTEMS (data-style != "neo")
+   ========================================================================== */
+:root[data-style]:not([data-style="neo"]) .bento-card {
+  border-width: 1px;
+  box-shadow: var(--alt-shadow, 0 18px 42px rgba(0, 0, 0, 0.45));
+  backdrop-filter: var(--alt-blur, blur(18px));
+  -webkit-backdrop-filter: var(--alt-blur, blur(18px));
+}
+:root[data-style]:not([data-style="neo"]) .bento-card:hover {
+  box-shadow: var(--alt-shadow-hover, 0 24px 56px rgba(0, 0, 0, 0.58));
+}
+:root[data-style]:not([data-style="neo"]) .nav-pill {
+  border-width: 1px;
+  box-shadow: var(--alt-nav-shadow, 0 12px 34px rgba(0, 0, 0, 0.42));
+}
+:root[data-style]:not([data-style="neo"]) .theme-dock {
+  border-width: 1px;
+  box-shadow: var(--alt-shadow, 0 20px 50px rgba(0, 0, 0, 0.55));
+}
+:root[data-style]:not([data-style="neo"]) .proj-selector,
+:root[data-style]:not([data-style="neo"]) .btn-vivid,
+:root[data-style]:not([data-style="neo"]) .btn-ink,
+:root[data-style]:not([data-style="neo"]) .btn-paper,
+:root[data-style]:not([data-style="neo"]) .filter-group,
+:root[data-style]:not([data-style="neo"]) .stack-row,
+:root[data-style]:not([data-style="neo"]) .ins-stat,
+:root[data-style]:not([data-style="neo"]) .inspector-interactive,
+:root[data-style]:not([data-style="neo"]) #arena-canvas,
+:root[data-style]:not([data-style="neo"]) .theme-chip,
+:root[data-style]:not([data-style="neo"]) .dock-mini-btn,
+:root[data-style]:not([data-style="neo"]) .nav-theme-btn,
+:root[data-style]:not([data-style="neo"]) .nav-next-btn,
+:root[data-style]:not([data-style="neo"]) .nav-fx-btn,
+:root[data-style]:not([data-style="neo"]) .nav-resume,
+:root[data-style]:not([data-style="neo"]) .pill-strip-bold span,
+:root[data-style]:not([data-style="neo"]) .status-chip,
+:root[data-style]:not([data-style="neo"]) .handle-chip,
+:root[data-style]:not([data-style="neo"]) .proj-tag,
+:root[data-style]:not([data-style="neo"]) .btn-pill-link {
+  border-width: 1px;
+  box-shadow: none;
+}
+:root[data-style]:not([data-style="neo"]) .btn-vivid:hover,
+:root[data-style]:not([data-style="neo"]) .btn-ink:hover,
+:root[data-style]:not([data-style="neo"]) .proj-selector:hover,
+:root[data-style]:not([data-style="neo"]) .theme-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--alt-glow, 0 8px 24px rgba(184, 255, 0, 0.2));
+}
+:root[data-style]:not([data-style="neo"]) .card-yellow {
+  background: var(--alt-card-2, rgba(184, 255, 0, 0.1));
+  color: var(--text);
+  border-color: var(--c2);
+}
+:root[data-style]:not([data-style="neo"]) .card-green {
+  background: var(--alt-card-3, rgba(0, 245, 212, 0.1));
+  color: var(--text);
+  border-color: var(--c3);
+}
+:root[data-style]:not([data-style="neo"]) .card-red {
+  background: var(--alt-card-1, rgba(255, 42, 133, 0.12));
+  color: var(--text);
+  border-color: var(--c1);
+}
+:root[data-style]:not([data-style="neo"]) .card-yellow .metric-val { color: var(--c2); }
+:root[data-style]:not([data-style="neo"]) .card-green .metric-val { color: var(--c3); }
+:root[data-style]:not([data-style="neo"]) .badge-dark {
+  background: var(--c2);
+  color: var(--c2-fg);
+  border: none;
+}
+:root[data-style]:not([data-style="neo"]) .badge-white {
+  background: var(--c1);
+  color: var(--c1-fg);
+}
+:root[data-style]:not([data-style="neo"]) .proj-selector.active {
+  transform: translateY(-2px);
+  box-shadow: var(--alt-glow, 0 10px 28px rgba(184, 255, 0, 0.22));
+}
+
+/* 1. Glass: Frosted Apple/Linear translucent glow */
+:root[data-style="glass"] { --radius: 24px; --alt-blur: blur(26px) saturate(150%); }
+
+/* 2. HUD: Sci-Fi Mecha angled chamfered frames + CRT scanlines */
+:root[data-style="hud"] { --radius: 4px; --alt-blur: blur(10px); }
+:root[data-style="hud"] .bento-card {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+:root[data-style="hud"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  background: repeating-linear-gradient(0deg, rgba(184, 255, 0, 0.025) 0 1px, transparent 1px 4px);
+}
+
+/* 3. Swiss: Zero-radius architectural editorial grid */
+:root[data-style="swiss"] { --radius: 0px; --alt-blur: none; }
+:root[data-style="swiss"] .nav-pill,
+:root[data-style="swiss"] .filter-group,
+:root[data-style="swiss"] .filter-tab,
+:root[data-style="swiss"] .btn-vivid,
+:root[data-style="swiss"] .btn-ink,
+:root[data-style="swiss"] .btn-paper,
+:root[data-style="swiss"] .btn-pill-link,
+:root[data-style="swiss"] .nav-theme-btn,
+:root[data-style="swiss"] .nav-next-btn,
+:root[data-style="swiss"] .nav-fx-btn,
+:root[data-style="swiss"] .nav-resume,
+:root[data-style="swiss"] .theme-chip,
+:root[data-style="swiss"] .proj-selector,
+:root[data-style="swiss"] .status-chip,
+:root[data-style="swiss"] .handle-chip,
+:root[data-style="swiss"] .proj-tag,
+:root[data-style="swiss"] .pill-strip-bold span,
+:root[data-style="swiss"] .ins-stat,
+:root[data-style="swiss"] .stack-row {
+  border-radius: 0px;
+}
+
+/* 4. Chrome: Liquid metallic sheen + specular rim highlights */
+:root[data-style="chrome"] { --radius: 28px; --alt-blur: blur(22px); }
+:root[data-style="chrome"] .bento-card {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(0, 229, 255, 0.04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+
+/* 5. CRT: Retro phosphor terminal double glow + subtle scanlines */
+:root[data-style="crt"] { --radius: 10px; --alt-blur: none; }
+:root[data-style="crt"] .hero-h1,
+:root[data-style="crt"] .section-h2 {
+  text-shadow: 0 0 18px rgba(0, 255, 102, 0.26);
+}
+:root[data-style="crt"] .bento-card {
+  box-shadow: inset 0 0 0 1px rgba(0, 255, 102, 0.22), 0 0 24px rgba(0, 255, 102, 0.08);
+}
+
+/* 6. Halo: Pillowy multi-halo ambient neon orbs */
+:root[data-style="halo"] { --radius: 26px; --alt-blur: blur(20px); }
+:root[data-style="halo"] .bento-card {
+  box-shadow: 0 0 32px rgba(212, 255, 0, 0.14), 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* 7. Poster: Bright halftone Rave Poster paper with crisp slim borders */
+:root[data-style="poster"] { --radius: 14px; --alt-blur: none; }
+:root[data-style="poster"] body {
+  background-image:
+    radial-gradient(rgba(17, 18, 22, 0.12) 1.1px, transparent 1.1px),
+    var(--body-bg);
+  background-size: 16px 16px, 100% 100%;
+}
+:root[data-style="poster"] .card-yellow { background: #e8ff66; color: #111216; }
+:root[data-style="poster"] .card-green { background: #dfffe9; color: #0a2414; }
+:root[data-style="poster"] .card-red { background: #ffe0ed; color: #2b0718; }
+:root[data-style="poster"] .card-red p { color: #2b0718; }
+html:root[data-style="poster"] .bento-card.card-yellow .metric-val,
+html:root[data-style="poster"] .bento-card.card-green .metric-val { color: #111216; }
+html:root[data-style="poster"] .ryg-text { filter: drop-shadow(0 2px 0 #111216); }
+
+/* 8. Blueprint: CAD dashed lines + technical schematic borders */
+:root[data-style="blueprint"] { --radius: 6px; --alt-blur: blur(6px); }
+:root[data-style="blueprint"] .bento-card,
+:root[data-style="blueprint"] .proj-selector,
+:root[data-style="blueprint"] .ins-stat {
+  border-style: dashed;
+}
+
+/* 9. Duotone: Minimal razor-sharp black + chartreuse + white */
+:root[data-style="duotone"] { --radius: 18px; --alt-blur: none; }
+:root[data-style="duotone"] .bento-card {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+/* 10. Prism: Animated holographic border shimmer */
+:root[data-style="prism"] { --radius: 22px; --alt-blur: blur(22px); }
+:root[data-style="prism"] .bento-card {
+  box-shadow: 0 0 0 1px rgba(204, 255, 0, 0.25), 0 0 34px rgba(0, 245, 212, 0.14), 0 18px 46px rgba(0, 0, 0, 0.58);
 }
