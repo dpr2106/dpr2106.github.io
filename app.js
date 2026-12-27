@@ -233,35 +233,6 @@ const projectData = {
       },
     ],
   },
-  labelproof: {
-    stageColor: '#2ce895',
-    stageBg: '#e4fff1',
-    kicker: 'ANDROID CLIENT ARCHITECTURE',
-    title: 'LabelProof Mobile',
-    link: null,
-    summary:
-      'Turns packaged-goods captures into auditable compliance evidence offline: enforces atomic bundle validation before rename, separates auth pauses from upload errors, and keeps Room/WorkManager state consistent across 63 Kotlin files and 32 tests.',
-    stats: [
-      { v: '63 files', l: 'Kotlin codebase' },
-      { v: '32 tests', l: 'JUnit & storage suite' },
-      { v: 'Offline-first', l: 'Room + WorkManager' },
-    ],
-    mode: 'tabs',
-    items: [
-      {
-        label: 'Capture & Seal',
-        text: 'AtomicCaptureWriter writes metadata, seals zip bundles cleanly, validates schema enums (package_type, package_type_source), and sweeps orphan files before commit.',
-      },
-      {
-        label: 'Upload Ledger',
-        text: 'Missing-token uploads pause in WAITING_FOR_SIGN_IN without data loss; PURGED captures are excluded on sign-in requeue, and display names sync post-202 ack.',
-      },
-      {
-        label: 'CameraX Safety',
-        text: 'Persists observed optical zoom provenance instead of rejected requests and reflows viewports cleanly so advisories never overlap capture controls.',
-      },
-    ],
-  },
   tinytrain: {
     stageColor: '#ffd426',
     stageBg: '#fff8d6',
