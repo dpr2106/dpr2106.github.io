@@ -42,12 +42,32 @@
         <a href="#contact" class="nav-item ripple-host">Contact</a>
       </div>
       <div class="nav-right-group">
+        <button type="button" id="theme-toggle-btn" class="nav-theme-btn ripple-host" aria-expanded="false" aria-controls="theme-dock" title="Switch Neo-Kinetic theme">
+          <span class="theme-swatch-mini" id="nav-swatch"><i></i><i></i><i></i></span>
+          <span id="nav-theme-name">Themes (10)</span>
+        </button>
         <button type="button" id="fx-burst-btn" class="nav-fx-btn ripple-host" title="Trigger color burst">Pop FX</button>
         <a href="assets/Prashanth_Rao_Dugyala_Resume.pdf" target="_blank" rel="noopener" class="nav-resume ripple-host">
           Résumé PDF ↗
         </a>
       </div>
     </nav>
+
+    <!-- 10-Style Neo-Kinetic Theme Switcher Dock -->
+    <div class="theme-dock" id="theme-dock" hidden>
+      <div class="theme-dock-head">
+        <div>
+          <span class="theme-dock-kicker">NEO-KINETIC THEME STUDIO · 10 STYLES</span>
+          <strong id="dock-active-label">01 · Neo Sunburst</strong>
+        </div>
+        <div class="theme-dock-actions">
+          <button type="button" id="theme-prev-btn" class="dock-mini-btn ripple-host" title="Previous theme">←</button>
+          <button type="button" id="theme-next-btn" class="dock-mini-btn ripple-host" title="Next theme">→</button>
+          <button type="button" id="theme-shuffle-btn" class="dock-mini-btn dock-accent ripple-host">Shuffle</button>
+        </div>
+      </div>
+      <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Choose portfolio theme"></div>
+    </div>
   </header>
 
   <main id="main" class="page-wrap">
